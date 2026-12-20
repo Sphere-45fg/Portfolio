@@ -1,0 +1,16 @@
+# Environment secrets, MFA QR setup file & local SQLite database (never commit to GitHub)
+.env
+.env.local
+.mfa-setup.local.html
+backend/portfolio.db
+backend/portfolio.db-wal
+backend/portfolio.db-shm
+backend/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+dist/
+.wrangler/
+.DS_Store
+Thumbs.db

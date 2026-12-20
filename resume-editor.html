@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Studio — Asiimwe Jordan Reign</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.kimsoft132.workers.dev; object-src 'none'; base-uri 'self'"
+  />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="js/theme-init.js?v=20261219"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css?v=20261219" />
+  <link rel="stylesheet" href="resume-editor.css?v=20261219" />
+</head>
+<body class="editor-body">
+  <!-- Auth Gate Overlay -->
+  <div class="editor-lock-screen" id="editor-lock-screen" hidden>
+    <div class="editor-lock-card">
+      <div class="editor-lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1>Protected Resume Studio</h1>
+      <p id="editor-lock-message">Only <strong>Asiimwe Jordan Reign</strong> is authorized to edit this resume. Complete server-side Multi-Factor Authentication (password + 6-digit Authenticator App code) to unlock the editor.</p>
+      <div class="editor-lock-actions">
+        <button type="button" class="btn btn-primary" id="unlock-mfa-btn">Authenticate as Reign (Server MFA)</button>
+        <a href="index.html" class="btn btn-secondary">← Back to Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Document Studio Application Shell -->
+  <div class="word-app" id="word-app" hidden>
+    <!-- Single Sticky Chrome Container (eliminates topbar/ribbon overlap when topbar wraps) -->
+    <div class="word-chrome-header">
+      <header class="word-topbar">
+        <div class="word-topbar-left">
+          <a href="index.html" class="word-back-btn" title="Return to main portfolio">← Portfolio</a>
+          <div class="word-doc-meta">
+            <div class="word-doc-icon" aria-hidden="true">W</div>
+            <div>
+              <div class="word-doc-title-row">
+                <h1>Asiimwe_Jordan_Reign_Resume</h1>
+                <span class="word-version-pill" id="version-pill">v1 · Original Resume</span>
+                <span class="word-save-state" id="save-state">Saved</span>
+              </div>
+              <p class="word-owner-sub">Signed in as <strong>kimsoft132@gmail.com</strong> (Server MFA Verified)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="word-topbar-actions">
+          <button type="button" class="word-top-btn" id="btn-editor-theme" title="Toggle light / dark theme" aria-label="Toggle dark mode">
+            <span>Theme</span>
+          </button>
+
+          <button type="button" class="word-top-btn word-top-primary" id="btn-save-version" title="Save changes as the current live resume (Ctrl+S)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>Save Changes</span>
+          </button>
+
+          <button type="button" class="word-top-btn" id="btn-rollback-prev" title="Roll back to the immediately previous saved version">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Roll Back</span>
+          </button>
+
+          <button type="button" class="word-top-btn" id="btn-open-history" title="View all saved versions &amp; restore">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>History</span>
+          </button>
+
+          <button type="button" class="word-top-btn" id="btn-open-inbox" title="Employer Inquiry Inbox &amp; Portfolio Analytics">
+            <span>Inbox</span>
+          </button>
+
+          <button type="button" class="word-top-btn" id="btn-export-pdf" title="Print / Save formatted PDF">
+            <span>PDF</span>
+          </button>
+
+          <button type="button" class="word-top-btn" id="btn-export-doc" title="Download genuine Microsoft Word .docx file">
+            <span>.DOCX</span>
+          </button>
+
+          <button type="button" class="word-top-btn word-top-danger" id="btn-sign-out" title="Lock editor and sign out">
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Formatting Ribbon -->
+      <div class="word-ribbon" role="toolbar" aria-label="Document formatting toolbar">
+        <div class="ribbon-group">
+          <div class="ribbon-row">
+            <button type="button" class="rib-btn" data-cmd="undo" title="Undo (Ctrl+Z)">↶</button>
+            <button type="button" class="rib-btn" data-cmd="redo" title="Redo (Ctrl+Y)">↷</button>
+          </div>
+          <span class="ribbon-label">History</span>
+        </div>
+
+        <div class="ribbon-group">
+          <div class="ribbon-row">
+            <select class="rib-select" id="sel-block-style" title="Paragraph style" aria-label="Paragraph style">
+              <option value="P">Normal Text</option>
+              <option value="H1">Document Title (H1)</option>
+              <option value="H2">Section Heading (H2)</option>
+              <option value="H3">Subheading (H3)</option>
+            </select>
+
+            <select class="rib-select" id="sel-font-family" title="Document font family" aria-label="Font family">
+              <option value="'Calibri', 'Inter', 'Segoe UI', Arial, sans-serif">Calibri / Inter</option>
+              <option value="'Segoe UI', Arial, sans-serif">Segoe UI</option>
+              <option value="Arial, Helvetica, sans-serif">Arial</option>
+              <option value="Georgia, 'Times New Roman', serif">Georgia</option>
+              <option value="'Times New Roman', Times, serif">Times New Roman</option>
+              <option value="'JetBrains Mono', Consolas, monospace">Consolas / Mono</option>
+            </select>
+
+            <select class="rib-select rib-select-sm" id="sel-font-size" title="Document text size" aria-label="Font size">
+              <option value="9.5pt">9.5pt</option>
+              <option value="10.5pt">10.5pt</option>
+              <option value="11pt" selected>11pt</option>
+              <option value="12pt">12pt</option>
+              <option value="13pt">13pt</option>
+            </select>
+          </div>
+
+          <div class="ribbon-row">
+            <button type="button" class="rib-btn" data-cmd="bold" title="Bold"><strong>B</strong></button>
+            <button type="button" class="rib-btn" data-cmd="italic" title="Italic"><em>I</em></button>
+            <button type="button" class="rib-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+            <button type="button" class="rib-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+            <button type="button" class="rib-btn" data-cmd="superscript" title="Superscript">x<sup>2</sup></button>
+            <label class="rib-color" title="Text color">
+              <span>A</span>
+              <input type="color" id="inp-fore-color" value="#111111" aria-label="Text color" />
+            </label>
+            <label class="rib-color" title="Highlight color">
+              <span class="rib-hi">ab</span>
+              <input type="color" id="inp-hilite-color" value="#fef08a" aria-label="Highlight color" />
+            </label>
+            <button type="button" class="rib-btn" data-cmd="removeFormat" title="Clear inline formatting">Tx</button>
+          </div>
+          <span class="ribbon-label">Font</span>
+        </div>
+
+        <div class="ribbon-group">
+          <div class="ribbon-row">
+            <button type="button" class="rib-btn" data-cmd="justifyLeft" title="Align left">≡L</button>
+            <button type="button" class="rib-btn" data-cmd="justifyCenter" title="Align center">≡C</button>
+            <button type="button" class="rib-btn" data-cmd="justifyRight" title="Align right">≡R</button>
+            <button type="button" class="rib-btn" data-cmd="justifyFull" title="Justify">≡J</button>
+          </div>
+          <div class="ribbon-row">
+            <button type="button" class="rib-btn" data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
+            <button type="button" class="rib-btn" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+            <select class="rib-select rib-select-sm" id="sel-line-height" title="Line spacing" aria-label="Line spacing">
+              <option value="1.15">1.15×</option>
+              <option value="1.3">1.30×</option>
+              <option value="1.45" selected>1.45×</option>
+              <option value="1.65">1.65×</option>
+              <option value="1.85">1.85×</option>
+            </select>
+          </div>
+          <span class="ribbon-label">Paragraph</span>
+        </div>
+
+        <div class="ribbon-group">
+          <div class="ribbon-row">
+            <button type="button" class="rib-btn" id="btn-insert-link" title="Insert validated hyperlink">🔗 Link</button>
+            <button type="button" class="rib-btn" id="btn-insert-hr" title="Insert horizontal divider">― Line</button>
+          </div>
+          <div class="ribbon-row">
+            <button type="button" class="rib-btn" id="btn-insert-section" title="Insert new resume section">+ Section</button>
+            <button type="button" class="rib-btn" id="btn-insert-table" title="Insert 2-column table">⊞ Table</button>
+          </div>
+          <span class="ribbon-label">Insert</span>
+        </div>
+
+        <div class="ribbon-group">
+          <div class="ribbon-row">
+            <select class="rib-select rib-select-sm" id="sel-margins" title="Page margins" aria-label="Page margins">
+              <option value="narrow">Narrow (0.5")</option>
+              <option value="normal" selected>Normal (0.8")</option>
+              <option value="wide">Wide (1.1")</option>
+            </select>
+            <select class="rib-select rib-select-sm" id="sel-zoom" title="Zoom level" aria-label="Zoom">
+              <option value="0.8">80%</option>
+              <option value="0.9">90%</option>
+              <option value="1" selected>100%</option>
+              <option value="1.15">115%</option>
+              <option value="1.25">125%</option>
+            </select>
+          </div>
+          <div class="ribbon-row">
+            <button type="button" class="rib-btn" id="btn-toggle-ruler" title="Show or hide margin ruler">Ruler</button>
+            <button type="button" class="rib-btn" id="btn-toggle-find" title="Find and replace (Ctrl+F)">Find / Replace</button>
+          </div>
+          <span class="ribbon-label">Layout &amp; Tools</span>
+        </div>
+      </div>
+
+      <!-- Unsaved Draft Recovery Bar -->
+      <div class="draft-banner" id="draft-recovery-banner" role="status" hidden>
+        <span>An unsaved local draft from an earlier session was found.</span>
+        <button type="button" class="btn btn-primary btn-xs" id="btn-restore-draft">Restore Draft</button>
+        <button type="button" class="btn btn-secondary btn-xs" id="btn-discard-draft">Discard</button>
+      </div>
+
+      <!-- Find & Replace Bar -->
+      <div class="word-findbar" id="word-findbar" hidden>
+        <div class="findbar-inner">
+          <input type="text" id="find-query" placeholder="Find text..." aria-label="Find text" />
+          <input type="text" id="replace-query" placeholder="Replace with..." aria-label="Replace with" />
+          <button type="button" class="btn btn-secondary btn-xs" id="btn-find-next">Find Next</button>
+          <button type="button" class="btn btn-primary btn-xs" id="btn-replace-all">Replace All</button>
+          <span class="findbar-status" id="findbar-status" role="status" aria-live="polite"></span>
+          <button type="button" class="icon-btn" id="btn-close-find" aria-label="Close find bar">×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN DOCUMENT DESK WORKSPACE -->
+    <main class="word-workspace">
+      <div class="word-sheet-wrap" id="word-sheet-wrap">
+        <div class="word-ruler ruler-normal" id="word-ruler" aria-hidden="true">
+          <span>1"</span><span>2"</span><span>3"</span><span>4"</span><span>5"</span><span>6"</span><span>7"</span><span>8"</span>
+        </div>
+
+        <article
+          class="word-page"
+          id="resume-canvas"
+          contenteditable="true"
+          spellcheck="true"
+          aria-label="Editable resume document"
+        ></article>
+      </div>
+    </main>
+
+    <!-- BOTTOM STATUS BAR -->
+    <footer class="word-statusbar">
+      <div class="statusbar-left">
+        <span id="stat-version">Active: v1 (Original Resume)</span>
+        <span aria-hidden="true">·</span>
+        <span id="stat-words">0 words</span>
+        <span aria-hidden="true">·</span>
+        <span id="stat-chars">0 characters</span>
+        <span aria-hidden="true">·</span>
+        <span id="stat-pages">Est. 1 page</span>
+      </div>
+      <div class="statusbar-right">
+        <span>Ctrl+S Save · Ctrl+Z/Y Undo/Redo · Ctrl+F Find</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- VERSION HISTORY & ROLLBACK DRAWER -->
+  <aside class="history-drawer" id="history-drawer" aria-label="Resume version history" hidden>
+    <div class="history-backdrop" id="history-backdrop"></div>
+    <div class="history-panel">
+      <div class="history-head">
+        <div>
+          <h2>Version History &amp; Rollback</h2>
+          <p>Restore any previous saved version—the active version is served for live download.</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-history" aria-label="Close version history">×</button>
+      </div>
+
+      <div class="history-list" id="history-list"></div>
+
+      <div class="history-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-original">Reset to Original Resume (v1)</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- PRIVATE EMPLOYER INBOX & ANALYTICS DRAWER -->
+  <aside class="history-drawer" id="inbox-drawer" aria-label="Employer inquiry inbox and analytics" hidden>
+    <div class="history-backdrop" id="inbox-backdrop"></div>
+    <div class="history-panel">
+      <div class="history-head">
+        <div>
+          <h2>Employer Inbox &amp; Analytics</h2>
+          <p>Messages submitted via your portfolio Contact form and live metrics stored in SQLite.</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-inbox" aria-label="Close inbox">×</button>
+      </div>
+
+      <div class="history-list" id="inbox-list">
+        <p class="history-meta">Loading SQLite inbox…</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- NATIVE <dialog> WELCOME POP-UP (Zero external IP geolocation!) -->
+  <dialog class="native-modal welcome-reign-dialog" id="welcome-reign-modal" aria-labelledby="welcome-reign-title">
+    <div class="welcome-reign-body">
+      <div class="welcome-reign-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <span class="welcome-reign-eyebrow">Server MFA Verified · kimsoft132@gmail.com</span>
+      <h2 id="welcome-reign-title">Welcome back, Reign!</h2>
+      <div class="welcome-tz-pill" id="welcome-tz-pill"></div>
+      <p class="welcome-reign-text">
+        You are authenticated into your private <strong>Resume Studio</strong>. Your current active resume (<strong id="welcome-version-label">v1 · Original Resume</strong>) is loaded and ready to edit.
+      </p>
+      <div class="welcome-reign-tips">
+        <span><strong>Save Changes (Ctrl+S)</strong> sanitizes and persists a new version in SQLite.</span>
+        <span><strong>Undo/Redo (Ctrl+Z / Ctrl+Y)</strong> supports formatting, insertions, and Replace All.</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="welcome-start-btn">Start Editing My Resume →</button>
+    </div>
+  </dialog>
+
+  <!-- CUSTOM PROMPT <dialog> (Replaces native window.prompt) -->
+  <dialog class="native-modal" id="editor-prompt-dialog" aria-labelledby="prompt-dialog-title">
+    <div class="modal-header">
+      <h2 id="prompt-dialog-title">Input</h2>
+    </div>
+    <form class="editor-dialog-body" id="prompt-dialog-form" novalidate>
+      <div class="form-field">
+        <label for="prompt-dialog-input" id="prompt-dialog-label">Value</label>
+        <input type="text" id="prompt-dialog-input" />
+      </div>
+      <p class="mfa-error" id="prompt-dialog-error" role="alert"></p>
+      <div class="mfa-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="prompt-dialog-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="prompt-dialog-ok">Apply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- CUSTOM CONFIRM <dialog> (Replaces native window.confirm) -->
+  <dialog class="native-modal" id="editor-confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <div class="modal-header">
+      <h2 id="confirm-dialog-title">Confirm Action</h2>
+    </div>
+    <div class="editor-dialog-body">
+      <p id="confirm-dialog-message"></p>
+      <div class="mfa-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="confirm-dialog-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirm-dialog-ok">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/profile-data.js?v=20261219"></script>
+  <script src="js/profile-config.js?v=20261219"></script>
+  <script src="js/sanitizer.js?v=20261219"></script>
+  <script src="js/backend-client.js?v=20261219"></script>
+  <script src="js/docx-exporter.js?v=20261219"></script>
+  <script src="js/resume-store.js?v=20261219"></script>
+  <script src="js/resume-auth.js?v=20261219"></script>
+  <script src="js/resume-editor.js?v=20261219"></script>
+</body>
+</html>

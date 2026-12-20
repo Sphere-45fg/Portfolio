@@ -1,0 +1,20 @@
+{
+  "name": "asiimwe-jordan-reign-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "IT Support Specialist portfolio, Francophone Mobility (Code C16) employer guide, hardened Python/SQLite backend, Cloudflare Worker proxy, and Resume Studio.",
+  "type": "module",
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/build.mjs",
+    "test:frontend": "node --test tests/test_frontend.mjs",
+    "test:backend": "python -m unittest discover -s tests -v",
+    "test": "node --test tests/test_frontend.mjs && python -m unittest discover -s tests -v",
+    "setup-mfa": "node scripts/setup-mfa.mjs",
+    "set-password": "node scripts/set-password.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

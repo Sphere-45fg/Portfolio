@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sphere-45fg.github.io/Portfolio/sitemap.xml

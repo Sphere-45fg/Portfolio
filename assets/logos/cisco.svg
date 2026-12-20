@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 24" role="img" aria-label="Cisco">
+  <!-- Official Cisco 9-bar Golden Gate Bridge mark -->
+  <g fill="#049FD9">
+    <rect x="2" y="11" width="2.4" height="6" rx="1.2"/>
+    <rect x="6.2" y="7.5" width="2.4" height="10" rx="1.2"/>
+    <rect x="10.4" y="3" width="2.4" height="16.5" rx="1.2"/>
+    <rect x="14.6" y="7.5" width="2.4" height="10" rx="1.2"/>
+    <rect x="18.8" y="11" width="2.4" height="6" rx="1.2"/>
+    <rect x="23" y="7.5" width="2.4" height="10" rx="1.2"/>
+    <rect x="27.2" y="3" width="2.4" height="16.5" rx="1.2"/>
+    <rect x="31.4" y="7.5" width="2.4" height="10" rx="1.2"/>
+    <rect x="35.6" y="11" width="2.4" height="6" rx="1.2"/>
+  </g>
+</svg>

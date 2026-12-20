@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" role="img" aria-label="Hack The Box">
+  <rect width="28" height="28" rx="6" fill="#141D2B"/>
+  <!-- Official-style Hack The Box isometric green cube (#9FEF00) -->
+  <path fill="none" stroke="#9FEF00" stroke-width="2" stroke-linejoin="round" d="M14 5.2 21.6 9.6v8.8L14 22.8l-7.6-4.4V9.6L14 5.2z"/>
+  <path fill="none" stroke="#9FEF00" stroke-width="1.8" stroke-linejoin="round" d="M6.6 9.8 14 14l7.4-4.2M14 14v8.6"/>
+  <circle cx="14" cy="14" r="1.8" fill="#9FEF00"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 26" role="img" aria-label="ServiceNow">
+  <rect width="96" height="26" rx="6" fill="#293E40"/>
+  <text x="11" y="17.2" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">service</text>
+  <text x="53.5" y="17.2" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#62D84E">now</text>
+  <circle cx="85" cy="13" r="3" fill="none" stroke="#62D84E" stroke-width="1.7"/>
+</svg>

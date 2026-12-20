@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "portfolio-api",
+  "main": "portfolio-api-worker.js",
+  "compatibility_date": "2026-12-19",
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-resume-db",
+      "database_id": "4491b50b-b63d-4618-86cd-16f587055938"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://sphere-45fg.github.io",
+    "ALLOW_LOCAL_DEV": "true"
+  },
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 20,
+        "period": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" role="img" aria-label="Red Team Leaders">
+  <rect width="28" height="28" rx="6" fill="#0F172A"/>
+  <path d="M14 4.2 21.8 7.5v5.8c0 4.9-3.3 8.8-7.8 10.5-4.5-1.7-7.8-5.6-7.8-10.5V7.5L14 4.2z" fill="#DC2626"/>
+  <path d="M10.4 11.2 13.4 14l-3 2.8M14.2 17h3.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

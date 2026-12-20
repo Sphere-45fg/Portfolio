@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "claire-portfolio-ai",
+  "main": "cloudflare-worker.js",
+  "compatibility_date": "2026-12-19",
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://sphere-45fg.github.io",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "CF_AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "ALLOW_LOCAL_DEV": "true",
+    "ENABLE_GEMINI_SEARCH": "false"
+  },
+  // Configure Cloudflare Rate Limiting (20 requests per 60 seconds per IP)
+  // Adjust namespace_id or add KV binding RATE_LIMIT_KV if using KV fallback.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 20,
+        "period": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480" role="img" aria-label="Asiimwe Jordan Reign — IT Support Specialist Monogram">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220" />
+      <stop offset="55%" stop-color="#111c30" />
+      <stop offset="100%" stop-color="#0f3d3e" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="400" height="480" fill="url(#bg)" />
+  <rect width="400" height="480" fill="url(#grid)" />
+  <rect width="400" height="480" fill="url(#glow)" />
+
+  <!-- Editorial Technical Monogram Emblem -->
+  <circle cx="200" cy="195" r="88" fill="#0f172a" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="2" />
+  <circle cx="200" cy="195" r="76" fill="none" stroke="#38bdf8" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 5" />
+  <text x="200" y="213" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, Segoe UI, sans-serif" font-weight="800" font-size="56" letter-spacing="-1.5" fill="#f8fafc">AJR</text>
+
+  <!-- Subtle Credential Pills -->
+  <rect x="66" y="314" width="268" height="32" rx="16" fill="#0f172a" fill-opacity="0.72" stroke="#2dd4bf" stroke-opacity="0.32" />
+  <text x="200" y="335" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-weight="600" font-size="13" fill="#5eead4">IT SUPPORT · SERVICE DESK</text>
+
+  <text x="200" y="376" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-weight="600" font-size="14" fill="#cbd5e1">Windows · Linux · M365 · Active Directory</text>
+  <text x="200" y="400" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#94a3b8">NOC 22221 · EN (C1) / FR (NCLC 5)</text>
+</svg>

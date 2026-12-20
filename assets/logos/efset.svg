@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24" role="img" aria-label="EF SET">
+  <rect width="64" height="24" rx="5" fill="#20202A"/>
+  <rect x="0" y="20.5" width="64" height="3.5" rx="1.5" fill="#99DCEB"/>
+  <text x="32" y="15.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">EF SET</text>
+</svg>

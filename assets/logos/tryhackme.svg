@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" role="img" aria-label="TryHackMe">
+  <rect width="28" height="28" rx="6" fill="#212C42"/>
+  <!-- Stylized TryHackMe cloud emblem in crimson red (#C11111) + neon accent (#88CC14) -->
+  <path fill="#C11111" d="M19.8 19.6H8.6a4.1 4.1 0 0 1-.4-8.18A5.6 5.6 0 0 1 19 10.1a4.4 4.4 0 0 1 .8 9.5z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10.2 14.2 12.6 16l-2.4 1.8M14.4 17.6h3.2"/>
+  <circle cx="19.6" cy="9.2" r="1.5" fill="#88CC14"/>
+</svg>

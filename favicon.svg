@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AJR Monogram">
+  <defs>
+    <linearGradient id="ajr-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#0b1220" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#ajr-grad)" />
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="1.5" />
+  <text x="32" y="40" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="800" font-size="23" letter-spacing="-0.5" fill="#f8fafc">AJR</text>
+  <circle cx="51" cy="14" r="4" fill="#10b981" />
+</svg>

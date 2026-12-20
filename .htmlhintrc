@@ -1,0 +1,8 @@
+{
+  "doctype-first": true,
+  "tag-pair": true,
+  "id-unique": true,
+  "alt-require": true,
+  "attr-no-duplication": true,
+  "inline-style-disabled": true
+}
