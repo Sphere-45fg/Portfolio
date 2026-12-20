@@ -539,6 +539,100 @@ async function verifyBearerSession(request, db) {
 }
 
 /* --------------------------------------------------------------------------
+   INSTANT RECRUITER ALERT DISPATCHER (ntfy.sh + OPTIONAL WEBHOOK / RESEND)
+   -------------------------------------------------------------------------- */
+function sanitizeHeaderText(str, maxLen = 120) {
+  return String(str || "")
+    .replace(/[\r\n]+/g, " ")
+    .replace(/[^\x20-\x7E]/g, "")
+    .trim()
+    .slice(0, maxLen);
+}
+
+async function notifyOwnerOfInquiry(env, inquiry) {
+  const tasks = [];
+  const inboxUrl = `${(env.ALLOWED_ORIGIN || "https://sphere-45fg.github.io").replace(/\/+$/, "")}/Portfolio/resume-editor.html`;
+  const senderLine = inquiry.company ? `${inquiry.name} (${inquiry.company})` : inquiry.name;
+  const bodyLines = [
+    `From: ${senderLine}`,
+    `Reply-To: ${inquiry.email}`,
+    `Subject: ${inquiry.subject}`,
+    "",
+    String(inquiry.message || "").slice(0, 800)
+  ].join("\n");
+
+  // 1. Instant Phone / Desktop Push via ntfy (free, zero domain needed)
+  const rawTopic = String(env.NOTIFY_NTFY_TOPIC || "").trim();
+  if (rawTopic) {
+    const ntfyUrl = /^https:\/\//i.test(rawTopic)
+      ? rawTopic
+      : `https://ntfy.sh/${encodeURIComponent(rawTopic)}`;
+    tasks.push(
+      fetch(ntfyUrl, {
+        method: "POST",
+        headers: {
+          Title: sanitizeHeaderText(`Recruiter Inquiry: ${senderLine}`, 120) || "New Portfolio Inquiry",
+          Priority: "high",
+          Tags: "briefcase,email",
+          Click: inboxUrl,
+          Actions: `view, Open Employer Inbox, ${inboxUrl}`,
+          "Content-Type": "text/plain; charset=utf-8"
+        },
+        body: bodyLines
+      }).catch((err) => {
+        console.error(JSON.stringify({ event: "notify_ntfy_error", error: String(err) }));
+      })
+    );
+  }
+
+  // 2. Optional Discord / Slack Webhook
+  const webhookUrl = String(env.NOTIFY_WEBHOOK_URL || "").trim();
+  if (/^https:\/\//i.test(webhookUrl)) {
+    const payload = {
+      content: `**New Portfolio Recruiter Inquiry**\n${bodyLines}\n\nInbox: ${inboxUrl}`,
+      text: `New Portfolio Recruiter Inquiry\n${bodyLines}\n\nInbox: ${inboxUrl}`
+    };
+    tasks.push(
+      fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch((err) => {
+        console.error(JSON.stringify({ event: "notify_webhook_error", error: String(err) }));
+      })
+    );
+  }
+
+  // 3. Optional Resend Email Notification
+  const resendKey = String(env.RESEND_API_KEY || "").trim();
+  if (resendKey) {
+    tasks.push(
+      fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          from: String(env.RESEND_FROM || "Portfolio Alerts <onboarding@resend.dev>"),
+          to: [AUTHORIZED_EMAIL],
+          reply_to: inquiry.email,
+          subject: `[Portfolio Inquiry] ${inquiry.subject} — ${senderLine}`,
+          text: `${bodyLines}\n\n---\nOpen Resume Studio Inbox: ${inboxUrl}`
+        })
+      }).catch((err) => {
+        console.error(JSON.stringify({ event: "notify_resend_error", error: String(err) }));
+      })
+    );
+  }
+
+  if (tasks.length) {
+    await Promise.allSettled(tasks);
+  }
+  return tasks.length;
+}
+
+/* --------------------------------------------------------------------------
    MAIN FETCH HANDLER
    -------------------------------------------------------------------------- */
 export default {
@@ -582,12 +676,16 @@ export default {
       if (request.method === "GET") {
         if (path === "/api/health") {
           const authConfigured = Boolean(env.OWNER_PASSWORD_HASH && env.OWNER_TOTP_SECRET);
+          const notificationsConfigured = Boolean(
+            env.NOTIFY_NTFY_TOPIC || env.NOTIFY_WEBHOOK_URL || env.RESEND_API_KEY
+          );
           return json(
             {
               ok: true,
               mode: "cloudflare-d1",
               llmConfigured: false,
               authConfigured,
+              notificationsConfigured,
               mfaType: "totp"
             },
             200,
@@ -868,7 +966,32 @@ export default {
           .bind(name, company, email, subject, message, new Date().toISOString())
           .run();
 
+        // Dispatch instant non-blocking phone/webhook/email notification to owner
+        const alertPromise = notifyOwnerOfInquiry(env, { name, company, email, subject, message });
+        if (ctx && typeof ctx.waitUntil === "function") {
+          ctx.waitUntil(alertPromise);
+        } else {
+          await alertPromise;
+        }
+
         return json({ ok: true, id: res.meta?.last_row_id || null }, 201, cors.headers);
+      }
+
+      // 6b. Owner-Authenticated Test Notification Trigger
+      if (path === "/api/notifications/test") {
+        const sess = await verifyBearerSession(request, env.DB);
+        if (!sess) return json({ error: "MFA authentication required." }, 401, cors.headers);
+        const sentCount = await notifyOwnerOfInquiry(env, {
+          name: "Test Recruiter Alert",
+          company: "Resume Studio",
+          email: AUTHORIZED_EMAIL,
+          subject: "Instant Notification Verification",
+          message: "Success! Your phone will now receive instant alerts whenever a Canadian employer submits your Contact Form."
+        });
+        if (!sentCount) {
+          return json({ ok: false, error: "No notification channel secret configured." }, 400, cors.headers);
+        }
+        return json({ ok: true, channelsNotified: sentCount }, 200, cors.headers);
       }
 
       // 7. Privacy-Friendly Analytics

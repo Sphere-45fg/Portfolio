@@ -4638,6 +4638,44 @@ dialog.native-modal.mfa-dialog {
   margin-left: 3px;
 }
 
+/* Bilingual EN / FR Header Switch */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.lang-toggle:hover {
+  border-color: var(--accent);
+}
+
+.lang-toggle span {
+  padding: 4px 7px;
+  border-radius: 999px;
+  line-height: 1;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.lang-toggle span.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .lang-toggle span.is-active {
+  color: #042f2e;
+}
+
 /* Hidden Print Frame */
 .sr-print-frame {
   position: fixed;

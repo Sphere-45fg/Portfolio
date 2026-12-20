@@ -150,17 +150,39 @@ export function mountClaireWidget() {
   }
 
   function renderWelcomeScreen() {
-    const subline = cfg.isFmPage
+    const isFr = window.PortfolioI18n && window.PortfolioI18n.getLanguage() === "fr";
+    const activeStarters = isFr
+      ? cfg.isFmPage
+        ? [
+            { title: "Postes TI en anglais ?", prompt: "Le poste doit-il être en français dans le cadre de Mobilité francophone ?" },
+            { title: "5 étapes employeur", prompt: "Quelles sont les 5 étapes pour embaucher via Mobilité francophone C16 ?" },
+            { title: "Définir EIMT & NCLC 5", prompt: "Qu'est-ce qu'une EIMT et que signifie NCLC 5 ?" },
+            { title: "Vérifier les diplômes", prompt: "Afficher tous les liens de vérification des certifications de Jordan" }
+          ]
+        : [
+            { title: "Vérifier l'adéquation", prompt: "Comment puis-je comparer une description de poste avec le profil de Jordan ?" },
+            { title: "Embaucher sans EIMT", prompt: "Comment un employeur canadien peut-il embaucher Jordan sans EIMT avec Mobilité francophone ?" },
+            { title: "Expliquer un terme", prompt: "Explique ce que sont AD DS, GPO et RBAC" },
+            { title: "Vérifier les diplômes", prompt: "Afficher tous les liens de vérification des certifications de Jordan" }
+          ]
+      : starterPrompts;
+
+    const greeting = isFr ? `Bonjour, je suis ${cfg.assistantName}` : `Hi, I'm ${cfg.assistantName}`;
+    const subline = isFr
+      ? cfg.isFmPage
+        ? "Posez-moi toute question sur Mobilité francophone (C16), les qualifications de Jordan ou le soutien TI."
+        : "Posez-moi des questions sur le portfolio de Jordan, l'adéquation à un poste ou le guide canadien C16 sans EIMT."
+      : cfg.isFmPage
       ? "Ask me anything about Francophone Mobility (C16), Jordan's qualifications, or IT troubleshooting."
       : "Ask me about Jordan's portfolio, check job-description fit, or explore Canada's LMIA-exempt C16 guide.";
 
     messagesEl.innerHTML = `
       <div class="ai-welcome" id="ai-welcome">
         <div class="ai-welcome-avatar" aria-hidden="true">C</div>
-        <h3>Hi, I'm ${escapeHtml(cfg.assistantName)}</h3>
+        <h3>${escapeHtml(greeting)}</h3>
         <p>${escapeHtml(subline)}</p>
         <div class="ai-starter-grid">
-          ${starterPrompts
+          ${activeStarters
             .map(
               (s) => `
             <button type="button" class="ai-starter-card" data-ai-prompt="${escapeHtml(s.prompt)}">
@@ -377,4 +399,13 @@ export function mountClaireWidget() {
   history = loadHistory();
   renderAll();
   syncSendButton();
+
+  function syncClaireLanguage() {
+    if (window.PortfolioI18n && typeof window.PortfolioI18n.translateDom === "function") {
+      window.PortfolioI18n.translateDom(root);
+    }
+    if (!history.length) renderWelcomeScreen();
+  }
+  syncClaireLanguage();
+  window.addEventListener("ajr:langchange", syncClaireLanguage);
 }

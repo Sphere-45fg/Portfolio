@@ -436,9 +436,16 @@
       if (finalRepoUrl) {
         repoLink.hidden = false;
         repoLink.href = finalRepoUrl;
-        repoLink.textContent = "Open GitHub Repository ↗";
+        repoLink.textContent =
+          window.PortfolioI18n && window.PortfolioI18n.getLanguage() === "fr"
+            ? "Ouvrir le dépôt GitHub ↗"
+            : "Open GitHub Repository ↗";
       } else {
         repoLink.hidden = true;
+      }
+
+      if (window.PortfolioI18n && typeof window.PortfolioI18n.translateDom === "function") {
+        window.PortfolioI18n.translateDom(modal);
       }
 
       if (!modal.open) modal.showModal();
@@ -717,8 +724,14 @@
       const done = checkboxes.filter((cb) => cb.checked).length;
       const total = checkboxes.length;
       const pct = Math.round((done / total) * 100);
-      progressText.textContent =
-        done === total ? `All ${total} steps reviewed — ready to hire!` : `${done} of ${total} steps reviewed`;
+      const isFr = window.PortfolioI18n && window.PortfolioI18n.getLanguage() === "fr";
+      progressText.textContent = isFr
+        ? done === total
+          ? `Les ${total} étapes consultées — prêt à embaucher !`
+          : `${done} sur ${total} étapes consultées`
+        : done === total
+        ? `All ${total} steps reviewed — ready to hire!`
+        : `${done} of ${total} steps reviewed`;
       progressBar.style.setProperty("--progress", `${pct}%`);
       const barTrack = progressBar.parentElement;
       if (barTrack) barTrack.setAttribute("aria-valuenow", String(pct));
@@ -730,6 +743,7 @@
     }
 
     checkboxes.forEach((cb) => cb.addEventListener("change", updateProgress));
+    window.addEventListener("ajr:langchange", updateProgress);
     updateProgress();
   }
 
@@ -770,13 +784,19 @@
 
     function syncResumeLabels() {
       const current = window.ResumeStore.getCurrentVersion();
+      const isFr = window.PortfolioI18n && window.PortfolioI18n.getLanguage() === "fr";
       document.querySelectorAll("[data-resume-live-label]").forEach((el) => {
-        el.textContent = `View / Download Resume (v${current.versionNumber})`;
+        el.textContent = isFr
+          ? `Voir / Télécharger le CV (v${current.versionNumber})`
+          : `View / Download Resume (v${current.versionNumber})`;
       });
       document.querySelectorAll("[data-resume-slot-sub]").forEach((el) => {
-        el.textContent = `v${current.versionNumber} · Read on site or download (PDF / .DOCX)`;
+        el.textContent = isFr
+          ? `v${current.versionNumber} · Lire sur le site ou télécharger (PDF / .DOCX)`
+          : `v${current.versionNumber} · Read on site or download (PDF / .DOCX)`;
       });
     }
+    window.addEventListener("ajr:langchange", syncResumeLabels);
 
     async function pingAnalytics(eventName, detail = "") {
       if (!window.PortfolioBackend) return;
@@ -821,9 +841,16 @@
       }
       dlLastTrigger = trigger || document.activeElement;
       dlModal.classList.remove("is-fullscreen-reader");
-      if (viewToggleBtn) viewToggleBtn.textContent = "View Full-Page on Website ⤢";
-      dlVersion.textContent = `Current Active Version · v${current.versionNumber} (${current.label})`;
-      dlUpdated.textContent = `Saved: ${window.ResumeStore.formatTimestamp(current.savedAt)}`;
+      const isFr = window.PortfolioI18n && window.PortfolioI18n.getLanguage() === "fr";
+      if (viewToggleBtn) {
+        viewToggleBtn.textContent = isFr ? "Afficher en pleine page ⤢" : "View Full-Page on Website ⤢";
+      }
+      dlVersion.textContent = isFr
+        ? `Version active · v${current.versionNumber} (${current.label})`
+        : `Current Active Version · v${current.versionNumber} (${current.label})`;
+      dlUpdated.textContent = isFr
+        ? `Enregistré : ${window.ResumeStore.formatTimestamp(current.savedAt)}`
+        : `Saved: ${window.ResumeStore.formatTimestamp(current.savedAt)}`;
       // Always sanitize resume HTML before rendering
       dlPreview.innerHTML = sanitize(current.html);
       if (current.settings) {
@@ -857,7 +884,14 @@
     if (viewToggleBtn && dlModal) {
       viewToggleBtn.addEventListener("click", () => {
         const isFull = dlModal.classList.toggle("is-fullscreen-reader");
-        viewToggleBtn.textContent = isFull ? "Compact Preview View ⤡" : "View Full-Page on Website ⤢";
+        const isFr = window.PortfolioI18n && window.PortfolioI18n.getLanguage() === "fr";
+        viewToggleBtn.textContent = isFull
+          ? isFr
+            ? "Vue aperçu compacte ⤡"
+            : "Compact Preview View ⤡"
+          : isFr
+          ? "Afficher en pleine page ⤢"
+          : "View Full-Page on Website ⤢";
       });
     }
 

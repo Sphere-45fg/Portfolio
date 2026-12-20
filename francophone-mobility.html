@@ -73,21 +73,27 @@
         <span class="brand-mark" aria-hidden="true">AJR</span>
         <span class="brand-text">
           <span class="brand-name">Asiimwe Jordan Reign</span>
-          <span class="brand-role">Employer Hiring Guide · C16</span>
+          <span class="brand-role" data-i18n="brand.role.fm">Employer Hiring Guide · C16</span>
         </span>
       </a>
 
       <nav class="nav-desktop" aria-label="Francophone Mobility page navigation">
-        <a href="index.html">← Portfolio</a>
-        <a href="#overview">Why C16</a>
-        <a href="#candidate-readiness">My Readiness</a>
-        <a href="#employer-steps">Employer Steps</a>
-        <a href="#compliance">Compliance</a>
-        <a href="#faq">FAQ</a>
-        <a href="#gratitude">Personal Note</a>
+        <a href="index.html" data-i18n="nav.backPortfolio">← Portfolio</a>
+        <a href="#overview" data-i18n="nav.whyC16">Why C16</a>
+        <a href="#candidate-readiness" data-i18n="nav.readiness">My Readiness</a>
+        <a href="#employer-steps" data-i18n="nav.employerSteps">Employer Steps</a>
+        <a href="#compliance" data-i18n="nav.compliance">Compliance</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#gratitude" data-i18n="nav.personalNote">Personal Note</a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" data-lang-toggle
+          aria-label="Switch to French (Français)" title="Switch English / Français">
+          <span data-lang-opt="en" class="is-active">EN</span>
+          <span data-lang-opt="fr">FR</span>
+        </button>
+
         <button
           type="button"
           class="icon-btn"
@@ -115,10 +121,10 @@
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          <span>Print Guide</span>
+          <span data-i18n="nav.printGuide">Print Guide</span>
         </button>
 
-        <a href="index.html#contact" class="btn btn-primary btn-sm hide-mobile">Connect With Me</a>
+        <a href="index.html#contact" class="btn btn-primary btn-sm hide-mobile" data-i18n="nav.connect">Connect With Me</a>
 
         <button
           type="button"
@@ -165,35 +171,35 @@
         <div class="fm-hero-grid">
           <div class="fm-hero-inner">
             <div class="fm-breadcrumb">
-              <a href="index.html">Portfolio &amp; Resume</a>
+              <a href="index.html" data-i18n="fm.breadcrumbHome">Portfolio &amp; Resume</a>
               <span aria-hidden="true">/</span>
-              <span>Francophone Mobility Employer Guide</span>
+              <span data-i18n="fm.breadcrumbCur">Francophone Mobility Employer Guide</span>
             </div>
 
             <div class="status-pill">
               <img src="assets/logos/canada-ircc.svg" alt="Government of Canada Maple Leaf" class="inline-brand-icon" width="16" height="16" />
-              <span>IRCC International Mobility Program · LMIA Exemption Code <strong>C16</strong></span>
+              <span data-i18n-html="fm.badge">IRCC International Mobility Program · LMIA Exemption Code <strong>C16</strong></span>
             </div>
 
             <h1 class="hero-title fm-hero-title">
-              Hire Certified Bilingual IT Talent
-              <span class="hero-subtitle">Without a Labour Market Impact Assessment (LMIA)</span>
+              <span data-i18n="fm.title">Hire Certified Bilingual IT Talent</span>
+              <span class="hero-subtitle" data-i18n="fm.subtitle">Without a Labour Market Impact Assessment (LMIA)</span>
             </h1>
 
-            <p class="hero-summary fm-hero-summary">
+            <p class="hero-summary fm-hero-summary" data-i18n-html="fm.summary">
               Designed specifically for <strong>Canadian employers, hiring managers, and HR teams outside Quebec</strong>. Canada's <strong>Francophone Mobility Program (Mobilité Francophone)</strong> offers a fast, streamlined, and low-cost pathway to hire qualified French-speaking candidates—even for <strong>English-speaking IT Support roles</strong>—through a simple online Employer Portal submission.
             </p>
 
             <div class="hero-actions">
               <a href="#employer-steps" class="btn btn-primary">
-                <span>See the 5 Employer Steps</span>
+                <span data-i18n="fm.ctaSteps">See the 5 Employer Steps</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
-              <a href="#overview" class="btn btn-secondary">Why It's Easier Than an LMIA</a>
-              <a href="#gratitude" class="btn btn-ghost">Read My Personal Note</a>
+              <a href="#overview" class="btn btn-secondary" data-i18n="fm.ctaWhy">Why It's Easier Than an LMIA</a>
+              <a href="#gratitude" class="btn btn-ghost" data-i18n="fm.ctaNote">Read My Personal Note</a>
             </div>
           </div>
 
@@ -202,13 +208,14 @@
             <div class="fm-video-bar">
               <div class="fm-video-bar-left">
                 <img src="assets/logos/youtube.svg" alt="YouTube" width="20" height="14" />
-                <span>Employer Video Briefing</span>
+                <span data-i18n="fm.videoBar">Employer Video Briefing</span>
               </div>
               <a
                 href="https://youtu.be/X-hKnYKsqbY?si=Ovz5yQcakQczssXL"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="fm-video-ext-link"
+                data-i18n="fm.videoExt"
               >Watch on YouTube ↗</a>
             </div>
 
@@ -244,20 +251,20 @@
         <!-- 4 Executive Fact Cards -->
         <div class="metrics-strip fm-metrics" aria-label="Francophone Mobility key employer advantages">
           <div class="metric-item">
-            <span class="metric-value">No LMIA</span>
-            <span class="metric-label">Exempt under IRCC Code <strong>C16</strong> — skip Service Canada LMIA &amp; ad proof</span>
+            <span class="metric-value" data-i18n="fm.m1Val">No LMIA</span>
+            <span class="metric-label" data-i18n-html="fm.m1Lbl">Exempt under IRCC Code <strong>C16</strong> — skip Service Canada LMIA &amp; ad proof</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">$230 CAD</span>
-            <span class="metric-label">Total IRCC Employer Compliance Fee (compared to $1,000+ for an LMIA)</span>
+            <span class="metric-value" data-i18n="fm.m2Val">$230 CAD</span>
+            <span class="metric-label" data-i18n="fm.m2Lbl">Total IRCC Employer Compliance Fee (compared to $1,000+ for an LMIA)</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">English OK</span>
-            <span class="metric-label">The job does <strong>not</strong> need to be performed in French — English IT roles qualify</span>
+            <span class="metric-value" data-i18n="fm.m3Val">English OK</span>
+            <span class="metric-label" data-i18n-html="fm.m3Lbl">The job does <strong>not</strong> need to be performed in French — English IT roles qualify</span>
           </div>
           <div class="metric-item">
-            <span class="metric-value">TEER 0–5</span>
-            <span class="metric-label">All TEER levels eligible (excl. primary ag.) including IT Support <strong>NOC 22221</strong></span>
+            <span class="metric-value" data-i18n="fm.m4Val">TEER 0–5</span>
+            <span class="metric-label" data-i18n-html="fm.m4Lbl">All TEER levels eligible (excl. primary ag.) including IT Support <strong>NOC 22221</strong></span>
           </div>
         </div>
       </div>
@@ -269,9 +276,9 @@
     <section class="section" id="overview">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">01 · Program Overview for Hiring Teams</span>
-          <h2 class="section-title">What Is the Francophone Mobility Program?</h2>
-          <p class="section-desc">
+          <span class="section-eyebrow" data-i18n="fm.s1Eyebrow">01 · Program Overview for Hiring Teams</span>
+          <h2 class="section-title" data-i18n="fm.s1Title">What Is the Francophone Mobility Program?</h2>
+          <p class="section-desc" data-i18n="fm.s1Desc">
             Managed by Immigration, Refugees and Citizenship Canada (IRCC) under the International Mobility Program, Francophone Mobility helps Canadian employers outside Quebec fill talent gaps faster by hiring French-speaking or bilingual professionals without the red tape of an LMIA.
           </p>
         </div>
@@ -354,8 +361,8 @@
     <section class="section section-alt" id="candidate-readiness">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">02 · Ready From Day One</span>
-          <h2 class="section-title">How I Already Meet Every Candidate Requirement</h2>
+          <span class="section-eyebrow" data-i18n="fm.s2Eyebrow">02 · Ready From Day One</span>
+          <h2 class="section-title" data-i18n="fm.s2Title">How I Already Meet Every Candidate Requirement</h2>
           <p class="section-desc">
             I have already completed the language testing, certifications, and technical preparation on my end—so your team faces zero guesswork.
           </p>
@@ -412,8 +419,8 @@
       <div class="container">
         <div class="section-header section-header-row">
           <div>
-            <span class="section-eyebrow">03 · Your Role as an Employer</span>
-            <h2 class="section-title">5 Simple Steps to Hire Through Francophone Mobility</h2>
+            <span class="section-eyebrow" data-i18n="fm.s3Eyebrow">03 · Your Role as an Employer</span>
+            <h2 class="section-title" data-i18n="fm.s3Title">5 Simple Steps to Hire Through Francophone Mobility</h2>
             <p class="section-desc">
               Your team only handles the online Offer of Employment submission—typically completed in under an hour. Once you share the generated 7-digit Offer Number, I take care of the entire work permit application myself.
             </p>
@@ -549,8 +556,8 @@
     <section class="section section-alt" id="compliance">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">04 · Transparency &amp; Official Sources</span>
-          <h2 class="section-title">Employer Compliance Responsibilities &amp; Official IRCC Links</h2>
+          <span class="section-eyebrow" data-i18n="fm.s4Eyebrow">04 · Transparency &amp; Official Sources</span>
+          <h2 class="section-title" data-i18n="fm.s4Title">Employer Compliance Responsibilities &amp; Official IRCC Links</h2>
           <p class="section-desc">
             Under Canada's International Mobility Program, employers uphold standard, straightforward Canadian workplace commitments—the same good practices reputable employers already follow every day.
           </p>
@@ -617,8 +624,8 @@
     <section class="section" id="faq">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">05 · Quick Answers for HR &amp; Hiring Managers</span>
-          <h2 class="section-title">Frequently Asked Questions</h2>
+          <span class="section-eyebrow" data-i18n="fm.s5Eyebrow">05 · Quick Answers for HR &amp; Hiring Managers</span>
+          <h2 class="section-title" data-i18n="fm.s5Title">Frequently Asked Questions</h2>
         </div>
 
         <div class="faq-list">
@@ -666,7 +673,7 @@
     <section class="section section-alt" id="gratitude">
       <div class="container">
         <div class="gratitude-card">
-          <span class="section-eyebrow">A Personal &amp; Humble Request</span>
+          <span class="section-eyebrow" data-i18n="fm.s6Eyebrow">A Personal &amp; Humble Request</span>
           <h2>Thank You for Taking the Time to Read This</h2>
 
           <div class="gratitude-body">
@@ -718,13 +725,13 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-name">Asiimwe Jordan Reign</p>
-        <p class="footer-sub">IT Support Specialist · Francophone Mobility Employer Guide (Code C16)</p>
+        <p class="footer-sub" data-i18n="footer.sub.fm">IT Support Specialist · Francophone Mobility Employer Guide (Code C16)</p>
       </div>
       <div class="footer-links">
-        <a href="index.html">Portfolio &amp; Resume</a>
-        <a href="#employer-steps">Employer Steps</a>
-        <a href="#faq">FAQ</a>
-        <a href="#top">Back to top ↑</a>
+        <a href="index.html" data-i18n="fm.breadcrumbHome">Portfolio &amp; Resume</a>
+        <a href="#employer-steps" data-i18n="nav.employerSteps">Employer Steps</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#top" data-i18n="footer.top">Back to top ↑</a>
       </div>
     </div>
   </footer>
@@ -736,8 +743,9 @@
   <script src="js/profile-data.js?v=20261219"></script>
   <script src="js/profile-config.js?v=20261219"></script>
   <script src="js/sanitizer.js?v=20261219"></script>
-  <script src="js/backend-client.js?v=20261219"></script>
-  <script src="script.js?v=20261219"></script>
+  <script src="js/backend-client.js?v=20261220"></script>
+  <script src="js/i18n.js?v=20261220"></script>
+  <script src="script.js?v=20261220"></script>
   <script type="module" src="js/claire/main.js?v=20261219"></script>
 </body>
 </html>

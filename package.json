@@ -12,6 +12,7 @@
     "test:backend": "python -m unittest discover -s tests -v",
     "test": "node --test tests/test_frontend.mjs && python -m unittest discover -s tests -v",
     "setup-mfa": "node scripts/setup-mfa.mjs",
+    "setup-ntfy": "node scripts/setup-ntfy.mjs",
     "set-password": "node scripts/set-password.mjs"
   },
   "engines": {

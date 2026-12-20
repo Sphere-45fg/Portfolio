@@ -84,22 +84,28 @@
         <span class="brand-mark" aria-hidden="true">AJR</span>
         <span class="brand-text">
           <span class="brand-name">Asiimwe Jordan Reign</span>
-          <span class="brand-role">IT Support Specialist</span>
+          <span class="brand-role" data-i18n="brand.role.main">IT Support Specialist</span>
         </span>
       </a>
 
       <nav class="nav-desktop" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#practical-training">Labs &amp; CTFs</a>
-        <a href="#contact">Contact</a>
-        <a href="francophone-mobility.html" class="nav-pill-link">Francophone Mobility</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#certifications" data-i18n="nav.certs">Certifications</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#practical-training" data-i18n="nav.labs">Labs &amp; CTFs</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="francophone-mobility.html" class="nav-pill-link" data-i18n="nav.fm">Francophone Mobility</a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" data-lang-toggle
+          aria-label="Switch to French (Français)" title="Switch English / Français">
+          <span data-lang-opt="en" class="is-active">EN</span>
+          <span data-lang-opt="fr">FR</span>
+        </button>
+
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode"
           title="Switch light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -123,10 +129,10 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Resume</span>
+          <span data-i18n="nav.resume">Resume</span>
         </button>
 
-        <a href="#contact" class="btn btn-primary btn-sm hide-mobile">Hire / Contact</a>
+        <a href="#contact" class="btn btn-primary btn-sm hide-mobile" data-i18n="nav.hire">Hire / Contact</a>
 
         <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false"
           aria-controls="mobile-nav" aria-label="Open navigation menu">
@@ -174,15 +180,15 @@
         <div class="hero-content">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Open to IT Help Desk, IT Support Technician &amp; Service Desk Analyst Roles · Targeting Toronto, ON &amp; Canada Outside Quebec</span>
+            <span data-i18n="hero.status">Open to IT Help Desk, IT Support Technician &amp; Service Desk Analyst Roles · Targeting Toronto, ON &amp; Canada Outside Quebec</span>
           </div>
 
           <h1 class="hero-title">
             Asiimwe Jordan Reign
-            <span class="hero-subtitle">IT Support Specialist &amp; Service Desk Analyst</span>
+            <span class="hero-subtitle" data-i18n="hero.subtitle">IT Support Specialist &amp; Service Desk Analyst</span>
           </h1>
 
-          <p class="hero-summary">
+          <p class="hero-summary" data-i18n-html="hero.summary">
             Hands-on IT Support professional experienced across <strong>Windows 11, Linux, macOS, Microsoft 365, and
               Active Directory</strong>. Proven in incident triage, user account administration, network diagnostics,
             and empathetic customer support—backed by <strong>250+ simulated service desk tickets</strong> and <strong>4
@@ -195,9 +201,9 @@
               <img src="assets/logos/canada-ircc.svg" alt="" width="20" height="20" />
             </div>
             <div>
-              <strong>Francophone Mobility Pathway · LMIA-Exempt (Code C16)</strong>
-              <p>Eligible for an employer-specific Canadian work permit outside Quebec once matched with a qualifying job offer (English IT roles qualify) · Verified English C1 Advanced &amp; French B1 (TCF Canada / NCLC 5 Speaking &amp; Listening).</p>
-              <a href="francophone-mobility.html" class="pathway-guide-link">For Employers: How to hire me without an
+              <strong data-i18n="hero.c16Title">Francophone Mobility Pathway · LMIA-Exempt (Code C16)</strong>
+              <p data-i18n="hero.c16Body">Eligible for an employer-specific Canadian work permit outside Quebec once matched with a qualifying job offer (English IT roles qualify) · Verified English C1 Advanced &amp; French B1 (TCF Canada / NCLC 5 Speaking &amp; Listening).</p>
+              <a href="francophone-mobility.html" class="pathway-guide-link" data-i18n="hero.c16Link">For Employers: How to hire me without an
                 LMIA (5-step guide) →</a>
             </div>
           </div>
@@ -210,11 +216,11 @@
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
-              <span>Get in Touch</span>
+              <span data-i18n="hero.ctaContact">Get in Touch</span>
             </a>
 
             <a href="#projects" class="btn btn-secondary">
-              <span>Explore Projects</span>
+              <span data-i18n="hero.ctaProjects">Explore Projects</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -228,7 +234,7 @@
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
               </svg>
-              <span>Copy Email</span>
+              <span data-i18n="hero.ctaCopyEmail">Copy Email</span>
             </button>
 
             <button type="button" class="btn btn-ghost" id="edit-resume-hero-btn" data-edit-resume
@@ -238,7 +244,7 @@
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
-              <span>Edit Resume</span>
+              <span data-i18n="hero.ctaEditResume">Edit Resume</span>
             </button>
           </div>
 
@@ -294,18 +300,18 @@
                 loading="eager" fetchpriority="high" />
               <div class="portrait-badge">
                 <span class="badge-live-dot" aria-hidden="true"></span>
-                <span>Target: Toronto, ON · Seeking C16 Offer</span>
+                <span data-i18n="hero.badgeTarget">Target: Toronto, ON · Seeking C16 Offer</span>
               </div>
             </div>
 
             <div class="portrait-footer">
               <div class="portrait-meta">
-                <span class="meta-label">Target Roles</span>
-                <span class="meta-value">Help Desk · IT Support · Service Desk</span>
+                <span class="meta-label" data-i18n="hero.metaRolesLabel">Target Roles</span>
+                <span class="meta-value" data-i18n="hero.metaRolesVal">Help Desk · IT Support · Service Desk</span>
               </div>
               <div class="portrait-meta">
-                <span class="meta-label">Languages</span>
-                <span class="meta-value">English (C1) · French (B1 / NCLC 5)</span>
+                <span class="meta-label" data-i18n="hero.metaLangsLabel">Languages</span>
+                <span class="meta-value" data-i18n="hero.metaLangsVal">English (C1) · French (B1 / NCLC 5)</span>
               </div>
             </div>
           </div>
@@ -317,19 +323,19 @@
         <div class="metrics-strip" aria-label="Key career highlights">
           <div class="metric-item">
             <span class="metric-value">250+</span>
-            <span class="metric-label">Simulated Service Desk Tickets Resolved</span>
+            <span class="metric-label" data-i18n="metric.tickets">Simulated Service Desk Tickets Resolved</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">4 (6 Badges)</span>
-            <span class="metric-label">Certification Programs (Google, Microsoft, Fortinet)</span>
+            <span class="metric-label" data-i18n="metric.certs">Certification Programs (Google, Microsoft, Fortinet)</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">9</span>
-            <span class="metric-label">Technical Courses (CCNA, JNCIA, Security+, Linux)</span>
+            <span class="metric-label" data-i18n="metric.courses">Technical Courses (CCNA, JNCIA, Security+, Linux)</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">EN / FR</span>
-            <span class="metric-label">Bilingual Support · Francophone Mobility</span>
+            <span class="metric-label" data-i18n="metric.bilingual">Bilingual Support · Francophone Mobility</span>
           </div>
         </div>
       </div>
@@ -341,8 +347,8 @@
     <section class="section" id="about">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">01 · Profile &amp; Mindset</span>
-          <h2 class="section-title">Calm under pressure. Relentless about root cause.</h2>
+          <span class="section-eyebrow" data-i18n="sec.about.eyebrow">01 · Profile &amp; Mindset</span>
+          <h2 class="section-title" data-i18n="sec.about.title">Calm under pressure. Relentless about root cause.</h2>
         </div>
 
         <div class="about-grid">
@@ -427,8 +433,8 @@
     <section class="section section-alt" id="certifications">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">02 · Verified Credentials</span>
-          <h2 class="section-title">Industry Certifications</h2>
+          <span class="section-eyebrow" data-i18n="sec.certs.eyebrow">02 · Verified Credentials</span>
+          <h2 class="section-title" data-i18n="sec.certs.title">Industry Certifications</h2>
           <p class="section-desc">
             Foundational and security-focused IT credentials covering enterprise troubleshooting, system administration,
             networking, and cyber defense.
@@ -591,8 +597,8 @@
       <div class="container">
         <div class="section-header section-header-row">
           <div>
-            <span class="section-eyebrow">03 · Technical Capabilities</span>
-            <h2 class="section-title">Core IT Support &amp; Infrastructure Skills</h2>
+            <span class="section-eyebrow" data-i18n="sec.skills.eyebrow">03 · Technical Capabilities</span>
+            <h2 class="section-title" data-i18n="sec.skills.title">Core IT Support &amp; Infrastructure Skills</h2>
             <p class="section-desc">
               Organized by operational domain for quick technical screening. Use the search box to check specific
               job-description keywords.
@@ -763,9 +769,9 @@
     <section class="section section-alt" id="projects">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">04 · Hands-On Lab &amp; Engineering Work</span>
-          <h2 class="section-title">Featured IT Support Projects</h2>
-          <p class="section-desc">
+          <span class="section-eyebrow" data-i18n="sec.projects.eyebrow">04 · Hands-On Lab &amp; Engineering Work</span>
+          <h2 class="section-title" data-i18n="sec.projects.title">Featured IT Support Projects</h2>
+          <p class="section-desc" data-i18n="sec.projects.desc">
             Practical labs and custom CLI utilities demonstrating real-world service desk workflows, enterprise
             directory administration, and diagnostic automation. Click any project to inspect the full case study.
           </p>
@@ -813,9 +819,11 @@
                 <button type="button" class="btn btn-primary btn-sm" data-open-project="help-desk-ops">
                   Inspect Case Study
                 </button>
-                <button type="button" class="btn btn-ghost btn-sm" data-open-project="help-desk-ops">
-                  View Sample Ticket
-                </button>
+                <a href="https://github.com/Sphere-45fg/Portfolio/blob/main/projects/helpdesk-runbook-sample.md"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm"
+                  data-project-repo="help-desk-ops">
+                  View Runbook ↗
+                </a>
               </div>
             </div>
           </article>
@@ -860,9 +868,11 @@
                 <button type="button" class="btn btn-primary btn-sm" data-open-project="ad-m365-lab">
                   Inspect Case Study
                 </button>
-                <button type="button" class="btn btn-ghost btn-sm" data-open-project="ad-m365-lab">
-                  View PowerShell Lab
-                </button>
+                <a href="https://github.com/Sphere-45fg/Portfolio/blob/main/projects/ad-m365-provisioning-lab.ps1"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm"
+                  data-project-repo="ad-m365-lab">
+                  PowerShell Script ↗
+                </a>
               </div>
             </div>
           </article>
@@ -975,8 +985,8 @@
     <section class="section" id="experience">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">05 · Experience &amp; Transferable Strengths</span>
-          <h2 class="section-title">Relevant Experience</h2>
+          <span class="section-eyebrow" data-i18n="sec.experience.eyebrow">05 · Experience &amp; Transferable Strengths</span>
+          <h2 class="section-title" data-i18n="sec.experience.title">Relevant Experience</h2>
           <p class="section-desc">
             Combining hands-on school computer lab support, technical peer leadership, and multi-year front-line
             customer service.
@@ -1056,8 +1066,8 @@
       <div class="container">
         <div class="section-header section-header-row">
           <div>
-            <span class="section-eyebrow">06 · Continuous Technical Growth</span>
-            <h2 class="section-title">Specialized Courses &amp; Self-Directed Training</h2>
+            <span class="section-eyebrow" data-i18n="sec.coursework.eyebrow">06 · Continuous Technical Growth</span>
+            <h2 class="section-title" data-i18n="sec.coursework.title">Specialized Courses &amp; Self-Directed Training</h2>
             <p class="section-desc">
               Dedicated independent study across enterprise routing/switching, defensive security, Linux administration,
               and scripting.
@@ -1225,8 +1235,8 @@
     <section class="section" id="practical-training">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">07 · Practical Training</span>
-          <h2 class="section-title">Hands-On Lab Modules &amp; Technical Fundamentals</h2>
+          <span class="section-eyebrow" data-i18n="sec.training.eyebrow">07 · Practical Training</span>
+          <h2 class="section-title" data-i18n="sec.training.title">Hands-On Lab Modules &amp; Technical Fundamentals</h2>
           <p class="section-desc">
             Interactive, lab-verified system administration and shell scripting modules completed inside live Hack The
             Box environments.
@@ -1306,8 +1316,8 @@
     <section class="section section-alt" id="ctfs-labs">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">08 · CTFs &amp; Operational Labs</span>
-          <h2 class="section-title">CTFs, Help Desk Simulations &amp; Network Labs</h2>
+          <span class="section-eyebrow" data-i18n="sec.ctfs.eyebrow">08 · CTFs &amp; Operational Labs</span>
+          <h2 class="section-title" data-i18n="sec.ctfs.title">CTFs, Help Desk Simulations &amp; Network Labs</h2>
           <p class="section-desc">
             Real-world troubleshooting challenges spanning enterprise ITSM ticketing, seasonal cybersecurity CTFs, and
             structured network fault-isolation labs.
@@ -1389,8 +1399,8 @@
     <section class="section" id="credentials">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">09 · Academic &amp; Eligibility Details</span>
-          <h2 class="section-title">Education, Languages &amp; Work Authorization</h2>
+          <span class="section-eyebrow" data-i18n="sec.credentials.eyebrow">09 · Academic &amp; Eligibility Details</span>
+          <h2 class="section-title" data-i18n="sec.credentials.title">Education, Languages &amp; Work Authorization</h2>
         </div>
 
         <div class="credentials-grid">
@@ -1480,8 +1490,8 @@
     <section class="section section-alt" id="contact">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">10 · Let's Connect</span>
-          <h2 class="section-title">Ready to Contribute to Your IT Support Team</h2>
+          <span class="section-eyebrow" data-i18n="sec.contact.eyebrow">10 · Let's Connect</span>
+          <h2 class="section-title" data-i18n="sec.contact.title">Ready to Contribute to Your IT Support Team</h2>
           <p class="section-desc">
             Looking for an eager, certified, bilingual IT Support Specialist who takes ownership of every ticket? Reach
             out directly or send a quick message below.
@@ -1573,8 +1583,8 @@
 
           <!-- Resilient Direct Contact Form -->
           <form class="contact-form" id="contact-form" novalidate>
-            <h3>Send a Direct Message</h3>
-            <p class="form-intro">Questions about an IT Support role, interview availability, or Francophone Mobility
+            <h3 data-i18n="contact.formTitle">Send a Direct Message</h3>
+            <p class="form-intro" data-i18n="contact.formIntro">Questions about an IT Support role, interview availability, or Francophone Mobility
               eligibility? Send a note below.</p>
 
             <!-- Honeypot field for bot filtering -->
@@ -1585,22 +1595,22 @@
 
             <div class="form-row">
               <div class="form-field">
-                <label for="sender-name">Your Name</label>
+                <label for="sender-name" data-i18n="contact.lblName">Your Name</label>
                 <input type="text" id="sender-name" name="name" placeholder="Jane Doe" required />
               </div>
               <div class="form-field">
-                <label for="sender-company">Company / Team <span class="optional">(Optional)</span></label>
+                <label for="sender-company" data-i18n="contact.lblCompany">Company / Team <span class="optional">(Optional)</span></label>
                 <input type="text" id="sender-company" name="company" placeholder="Acme Managed IT" />
               </div>
             </div>
 
             <div class="form-field">
-              <label for="sender-email">Work Email</label>
+              <label for="sender-email" data-i18n="contact.lblEmail">Work Email</label>
               <input type="email" id="sender-email" name="email" placeholder="recruiter@company.com" required />
             </div>
 
             <div class="form-field">
-              <label for="sender-subject">Topic</label>
+              <label for="sender-subject" data-i18n="contact.lblTopic">Topic</label>
               <select id="sender-subject" name="subject">
                 <option value="IT Support Specialist Opportunity">IT Support Specialist Opportunity</option>
                 <option value="IT Help Desk / Service Desk Interview">IT Help Desk / Service Desk Interview</option>
@@ -1610,14 +1620,15 @@
             </div>
 
             <div class="form-field">
-              <label for="sender-message">Message</label>
+              <label for="sender-message" data-i18n="contact.lblMessage">Message</label>
               <textarea id="sender-message" name="message" rows="4"
+                data-i18n-placeholder="contact.phMessage"
                 placeholder="Share role details, interview availability, or questions..." required></textarea>
             </div>
 
             <div class="form-footer">
               <button type="submit" class="btn btn-primary">
-                <span>Send Message to Jordan</span>
+                <span data-i18n="contact.submit">Send Message to Jordan</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                   stroke-linejoin="round" aria-hidden="true">
                   <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -1644,14 +1655,14 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-name">Asiimwe Jordan Reign</p>
-        <p class="footer-sub">IT Support Specialist · Toronto, Ontario · Bilingual (EN/FR)</p>
+        <p class="footer-sub" data-i18n="footer.sub.main">IT Support Specialist · Toronto, Ontario · Bilingual (EN/FR)</p>
       </div>
       <div class="footer-links">
-        <a href="#top">Back to top ↑</a>
-        <a href="francophone-mobility.html">Francophone Mobility Guide</a>
-        <a href="#projects">Projects</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
+        <a href="#top" data-i18n="footer.top">Back to top ↑</a>
+        <a href="francophone-mobility.html" data-i18n="footer.fmGuide">Francophone Mobility Guide</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#certifications" data-i18n="nav.certs">Certifications</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </div>
     </div>
   </footer>
@@ -1781,8 +1792,9 @@
   <script src="js/backend-client.js?v=20261219"></script>
   <script src="js/docx-exporter.js?v=20261219"></script>
   <script src="js/resume-store.js?v=20261219"></script>
-  <script src="js/resume-auth.js?v=20261219"></script>
-  <script src="script.js?v=20261219"></script>
+  <script src="js/resume-auth.js?v=20261220"></script>
+  <script src="js/i18n.js?v=20261220"></script>
+  <script src="script.js?v=20261220"></script>
   <script type="module" src="js/claire/main.js?v=20261219"></script>
 </body>
 

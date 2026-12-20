@@ -939,15 +939,21 @@
         const stats = data.analytics || {};
         const items = data.inquiries || [];
 
+        const alertActionHtml =
+          info.mode === "cloudflare-d1"
+            ? `<div class="history-item-actions"><button type="button" class="btn btn-secondary btn-xs" id="btn-test-phone-alert">Send Test Phone Alert</button></div>`
+            : "";
+
         const statsHtml = `
           <div class="history-item is-current">
-            <div class="history-item-top"><strong>Live Portfolio Analytics (SQLite)</strong></div>
+            <div class="history-item-top"><strong>Live Portfolio Analytics (${esc(info.mode === "cloudflare-d1" ? "Cloudflare D1" : "Local SQLite")})</strong></div>
             <div class="history-meta">
               Resume Views: <strong>${esc(stats.resume_view || 0)}</strong> ·
               PDF Downloads: <strong>${esc(stats.resume_pdf || 0)}</strong> ·
               DOCX Downloads: <strong>${esc(stats.resume_doc || 0)}</strong> ·
               C16 Guide Views: <strong>${esc(stats.c16_view || 0)}</strong>
             </div>
+            ${alertActionHtml}
           </div>
         `;
 
@@ -971,6 +977,29 @@
           : `<div class="history-item"><strong>No inquiries yet</strong><p class="history-meta">Messages submitted through your portfolio Contact form will appear here.</p></div>`;
 
         inboxList.innerHTML = statsHtml + inboxHtml;
+        const testAlertBtn = document.getElementById("btn-test-phone-alert");
+        if (testAlertBtn) {
+          testAlertBtn.onclick = async () => {
+            testAlertBtn.disabled = true;
+            testAlertBtn.textContent = "Sending…";
+            try {
+              const r = await fetch(`${info.base}/api/notifications/test`, {
+                method: "POST",
+                credentials: info.isCrossOrigin ? "omit" : "same-origin",
+                headers: window.ReignAuth.getAuthHeaders(true),
+                body: "{}"
+              });
+              const j = await r.json().catch(() => ({}));
+              if (r.ok && j.ok) showToast("Test push alert sent to your phone!");
+              else showToast(j.error || "Could not send test alert.");
+            } catch {
+              showToast("Could not reach notification endpoint.");
+            } finally {
+              testAlertBtn.disabled = false;
+              testAlertBtn.textContent = "Send Test Phone Alert";
+            }
+          };
+        }
       } catch (err) {
         inboxList.innerHTML = `<div class="history-item"><strong>Could not load Employer Inbox</strong><p class="history-meta">${esc(String(err))}</p></div>`;
       }

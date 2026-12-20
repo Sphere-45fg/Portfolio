@@ -2,6 +2,7 @@
 .env
 .env.local
 .mfa-setup.local.html
+.ntfy-setup.local.html
 backend/portfolio.db
 backend/portfolio.db-wal
 backend/portfolio.db-shm

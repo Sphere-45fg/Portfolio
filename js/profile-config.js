@@ -75,15 +75,15 @@ window.PORTFOLIO_CONFIG = {
       image: "assets/images/project-helpdesk.webp",
       fallbackImage: "assets/images/project-helpdesk.jpg",
       isTemplateImage: false,
-      repoUrl: "",
-      secondaryLabel: "View Sample Ticket"
+      repoUrl: "https://github.com/Sphere-45fg/Portfolio/blob/main/projects/helpdesk-runbook-sample.md",
+      secondaryLabel: "View Runbook ↗"
     },
     "ad-m365-lab": {
       image: "assets/images/project-ad-m365.webp",
       fallbackImage: "assets/images/project-ad-m365.jpg",
       isTemplateImage: false,
-      repoUrl: "",
-      secondaryLabel: "View PowerShell Lab"
+      repoUrl: "https://github.com/Sphere-45fg/Portfolio/blob/main/projects/ad-m365-provisioning-lab.ps1",
+      secondaryLabel: "PowerShell Script ↗"
     },
     "python-dns-resolver": {
       image: "assets/images/project-dns-resolver-real.png",

@@ -477,3 +477,113 @@ test("Offline MFA provisioning generates valid hashes, Base32 secret, and crisp 
   assert.ok(editorHtml.includes("https://*.kimsoft132.workers.dev"), "resume-editor.html CSP must allow Cloudflare Worker");
 });
 
+test("Portfolio API Worker dispatches non-blocking ntfy push alerts and guards /api/notifications/test", async () => {
+  const pushed = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    pushed.push({ url: String(url), headers: init.headers, body: init.body });
+    return new Response("ok", { status: 200 });
+  };
+
+  try {
+    const db = {
+      prepare() {
+        const stmt = {
+          bind() { return stmt; },
+          async run() { return { meta: { last_row_id: 7 } }; },
+          async first() { return null; }
+        };
+        return stmt;
+      }
+    };
+    const env = {
+      ALLOWED_ORIGIN: "https://sphere-45fg.github.io",
+      ALLOW_LOCAL_DEV: "true",
+      NOTIFY_NTFY_TOPIC: "ajr-inbox-test-topic",
+      DB: db
+    };
+
+    const h = await portfolioApiWorker.fetch(
+      new Request("https://api.example/api/health", { headers: { Origin: "https://sphere-45fg.github.io" } }),
+      env
+    );
+    assert.equal((await h.json()).notificationsConfigured, true);
+
+    const inq = await portfolioApiWorker.fetch(
+      new Request("https://api.example/api/inquiries", {
+        method: "POST",
+        headers: { Origin: "https://sphere-45fg.github.io", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Sarah Chen",
+          company: "Toronto MSP",
+          email: "sarah@torontomsp.ca",
+          subject: "IT Support Interview",
+          message: "Would love to discuss our Tier 1 opening!"
+        })
+      }),
+      env
+    );
+    assert.equal(inq.status, 201);
+    assert.equal(pushed.length, 1);
+    assert.equal(pushed[0].url, "https://ntfy.sh/ajr-inbox-test-topic");
+    assert.ok(pushed[0].headers.Title.includes("Sarah Chen"));
+    assert.ok(pushed[0].body.includes("sarah@torontomsp.ca"));
+
+    // Unauthenticated test alert trigger must return 401
+    const unauthTest = await portfolioApiWorker.fetch(
+      new Request("https://api.example/api/notifications/test", {
+        method: "POST",
+        headers: { Origin: "https://sphere-45fg.github.io", "Content-Type": "application/json" },
+        body: "{}"
+      }),
+      env
+    );
+    assert.equal(unauthTest.status, 401);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("All 4 projects have live GitHub repo links and full-page bilingual EN/FR i18n is 100% wired", async () => {
+  const vm = await import("node:vm");
+  const profile = JSON.parse(fs.readFileSync(path.join(rootDir, "data", "profile.json"), "utf8"));
+  assert.equal(profile.projects.length, 4);
+  for (const p of profile.projects) {
+    assert.match(p.repoUrl, /^https:\/\/github\.com\//i, `Project ${p.id} missing GitHub repoUrl`);
+  }
+  assert.ok(fs.existsSync(path.join(rootDir, "projects/helpdesk-runbook-sample.md")));
+  assert.ok(fs.existsSync(path.join(rootDir, "projects/ad-m365-provisioning-lab.ps1")));
+
+  const i18nSrc = fs.readFileSync(path.join(rootDir, "js/i18n.js"), "utf8");
+  const fakeWin = { dispatchEvent: () => {} };
+  vm.runInNewContext(i18nSrc, {
+    window: fakeWin,
+    document: {
+      readyState: "complete",
+      documentElement: { lang: "en" },
+      querySelectorAll: () => [],
+      addEventListener: () => {}
+    },
+    localStorage: { getItem: () => "en", setItem: () => {} },
+    CustomEvent: function () {},
+    WeakMap
+  });
+
+  const { dictionary, richDictionary, textDictionary, placeholderDictionary } = fakeWin.PortfolioI18n;
+  const totalTranslations =
+    Object.keys(dictionary).length +
+    Object.keys(richDictionary).length +
+    Object.keys(textDictionary).length +
+    Object.keys(placeholderDictionary).length;
+  assert.ok(totalTranslations >= 250, `Expected full-page FR coverage (>=250 entries), got ${totalTranslations}`);
+
+  for (const page of ["index.html", "francophone-mobility.html"]) {
+    const html = fs.readFileSync(path.join(rootDir, page), "utf8");
+    assert.ok(html.includes("data-lang-toggle"), `${page} missing EN/FR toggle button`);
+    assert.ok(html.includes("js/i18n.js"), `${page} missing js/i18n.js script`);
+    for (const m of html.matchAll(/data-i18n(?:-(?:html|placeholder))?="([^"]+)"/g)) {
+      assert.ok(Object.prototype.hasOwnProperty.call(dictionary, m[1]), `Missing French translation key "${m[1]}" referenced in ${page}`);
+    }
+  }
+});
+
