@@ -325,10 +325,35 @@ code {
   top: 0;
   z-index: 100;
   overflow-x: clip;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+  transition: box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-sm);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  will-change: transform;
 }
 
 .header-inner {
@@ -1050,6 +1075,19 @@ code {
 .term-line {
   margin-bottom: 6px;
   color: var(--term-text);
+  animation: termLineIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--term-delay, 0ms);
+}
+
+@keyframes termLineIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .term-key {
@@ -1727,21 +1765,6 @@ dialog.lightbox-dialog::backdrop {
   display: block;
 }
 
-.template-badge {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  color: #cbd5e1;
-  background: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  padding: 4px 9px;
-  border-radius: 6px;
-}
-
 .project-metric-pill {
   position: absolute;
   top: 10px;
@@ -2313,12 +2336,6 @@ dialog.lightbox-dialog::backdrop {
   overflow-wrap: anywhere;
 }
 
-.contact-template {
-  color: var(--text-muted);
-  font-weight: 500;
-  font-style: italic;
-}
-
 .social-template-box {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -2379,10 +2396,6 @@ dialog.lightbox-dialog::backdrop {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.social-tile-slot {
-  border-style: dashed;
 }
 
 /* Contact Form */
@@ -2512,22 +2525,6 @@ dialog.lightbox-dialog::backdrop {
 /* ============================================================================
    PROJECT MODAL & TOAST
    ============================================================================ */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(9, 15, 29, 0.72);
-  backdrop-filter: blur(6px);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  overflow-y: auto;
-}
-
-.modal-backdrop[hidden] {
-  display: none;
-}
-
 .modal-dialog {
   width: 100%;
   max-width: 780px;
@@ -2702,10 +2699,6 @@ dialog.lightbox-dialog::backdrop {
   font: inherit;
 }
 
-.mfa-backdrop {
-  z-index: 295;
-}
-
 .mfa-dialog {
   max-width: 490px;
 }
@@ -2780,41 +2773,10 @@ dialog.lightbox-dialog::backdrop {
   color: var(--text-secondary);
 }
 
-.mfa-info-preview {
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--text-secondary);
-}
-
-.mfa-info-error {
-  background: rgba(220, 38, 38, 0.1);
-  border: 1px solid rgba(220, 38, 38, 0.35);
-  color: var(--text-secondary);
-}
-
 .mfa-info-box strong {
   display: block;
   color: var(--text);
   margin-bottom: 4px;
-}
-
-.mfa-preview-code {
-  margin: 10px 0 8px;
-  padding: 10px 14px;
-  border-radius: 9px;
-  background: #0f172a;
-  color: #5eead4;
-  font-family: var(--font-mono);
-  font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  text-align: center;
-  user-select: all;
-}
-
-.mfa-tiny {
-  font-size: 0.74rem;
-  color: var(--text-muted);
 }
 
 .mfa-otp-input.mfa-otp-input {
@@ -3644,22 +3606,6 @@ dialog.lightbox-dialog::backdrop {
   text-decoration: underline;
 }
 
-.fm-video-embed {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #090f1d;
-}
-
-.fm-video-embed iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-
 .fm-video-caption {
   padding: 12px 16px;
   border-top: 1px solid var(--border);
@@ -4355,12 +4301,10 @@ dialog.lightbox-dialog::backdrop {
   .project-actions,
   .contact-form,
   .site-footer,
-  .modal-backdrop,
   .hover-lightbox,
-  .expand-hint,
   .ai-widget,
+  .back-to-top-btn,
   .toast,
-  .template-badge,
   .fm-breadcrumb,
   .fm-video-card,
   .checklist-progress-box,
@@ -4701,10 +4645,400 @@ dialog.native-modal.mfa-dialog {
   }
 }
 
+/* ============================================================================
+   EXECUTIVE FEATURES: LEARNING TABS, JD FIT MATCHER, SCROLL REVEAL & 404
+   ============================================================================ */
+.skills-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.skills-toolbar .skill-search-wrap {
+  min-width: 240px;
+  flex: 1 1 280px;
+}
+
+.pathway-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 8px;
+}
+
+.pathway-actions-row .pathway-guide-link {
+  margin-top: 0;
+}
+
+/* Segmented Executive Tabs for Training / Labs / CTFs */
+.learning-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 24px;
+}
+
+.learning-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.learning-tab:hover {
+  color: var(--text);
+  background: var(--bg-alt);
+}
+
+.learning-tab.is-active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: var(--shadow-xs);
+}
+
+.learning-panel-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.learning-panel-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.learning-panel.is-entering {
+  animation: panelFadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Job Description Fit Matcher Dialog */
+dialog.native-modal.jd-dialog {
+  width: min(680px, 94vw);
+}
+
+.jd-body {
+  padding: 20px 24px 24px;
+  display: grid;
+  gap: 16px;
+  max-height: 76vh;
+  overflow-y: auto;
+}
+
+.jd-samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.jd-samples-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.jd-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 112px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.jd-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.jd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jd-error {
+  font-size: 0.83rem;
+  color: #dc2626;
+  min-height: 1.1em;
+}
+
+.jd-results {
+  display: grid;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  animation: panelFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.jd-score-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+}
+
+.jd-ring-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+}
+
+.jd-ring-svg {
+  width: 84px;
+  height: 84px;
+  transform: rotate(-90deg);
+}
+
+.jd-ring-bg {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 7;
+}
+
+.jd-ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 226.19;
+  stroke-dashoffset: var(--ring-offset, 226.19);
+  transition: stroke-dashoffset 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jd-score-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.jd-verdict h3 {
+  font-size: 1.04rem;
+  margin-bottom: 4px;
+}
+
+.jd-verdict p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.jd-block h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.jd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jd-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
+}
+
+.jd-tag-gap {
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  border-color: var(--border-strong);
+}
+
+.jd-proof-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.jd-c16-note {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--status-green-soft);
+  border: 1px solid rgba(21, 128, 61, 0.25);
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.jd-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Scroll-Triggered Staggered Reveal (Below-the-Fold Only) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating Back-to-Top Button (Opposite Claire AI) */
+.back-to-top-btn {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 260;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), background-color var(--transition), opacity var(--transition);
+}
+
+.back-to-top-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Custom Branded 404 Page */
+.page-not-found {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg-alt);
+  padding: 24px;
+}
+
+.not-found-shell {
+  width: min(540px, 100%);
+}
+
+.not-found-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  gap: 16px;
+}
+
+.not-found-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.not-found-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
+}
+
+.not-found-card h1 {
+  font-size: 1.65rem;
+}
+
+.not-found-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+}
+
 /* WCAG 2.1 AA Vestibular Motion Preference */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .term-line,
+  .learning-panel.is-entering,
+  .jd-results {
+    animation: none !important;
   }
 
   *,

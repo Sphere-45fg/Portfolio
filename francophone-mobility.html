@@ -43,7 +43,7 @@
   />
 
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=20261220c" />
+  <link rel="stylesheet" href="styles.css?v=20261220d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,6 +57,54 @@
       { "@type": "HowToStep", "position": 3, "name": "Submit the Offer of Employment Using LMIA Exemption Code C16" },
       { "@type": "HowToStep", "position": 4, "name": "Pay the $230 CAD Employer Compliance Fee" },
       { "@type": "HowToStep", "position": 5, "name": "Share the 7-Digit Offer Number and Signed Offer Letter" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does our IT Support role need to be conducted in French?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Under the Francophone Mobility Program, the job itself does not have to require French. Your IT department can work primarily or entirely in English; eligibility is based on the candidate's verified French speaking and listening proficiency (NCLC 5+) and the job being located outside Quebec."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do we have to advertise the role or apply for an LMIA first?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Francophone Mobility uses LMIA Exemption Code C16. You bypass Service Canada's Labour Market Impact Assessment entirely and do not need to submit 4-week recruitment advertising proof."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the total government fee for the employer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The employer pays only the $230 CAD Employer Compliance Fee through the IRCC Employer Portal when submitting the Offer of Employment. As the candidate, I pay for my own work permit application fees, biometrics, and all personal documentation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much administrative effort does this take for our HR team?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Very little compared to traditional sponsorship. Once your company has an IRCC Employer Portal account, filling out the Offer of Employment form with code C16 and paying the $230 CAD fee is an online form that typically takes under an hour and generates the 7-digit Offer Number immediately upon submission."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I hire someone in an entry-level IT Support / Help Desk role under this program?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Francophone Mobility covers all TEER categories (0, 1, 2, 3, 4, and 5), excluding primary agriculture jobs in TEER 4 and 5. IT Help Desk, Service Desk, and IT Support Specialist roles (NOC 22221 — User Support Technicians, TEER 2) are fully eligible."
+        }
+      }
     ]
   }
   </script>
@@ -159,6 +207,9 @@
         </div>
       </div>
     </nav>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
   </header>
 
   <main id="main-content">
@@ -199,6 +250,7 @@
                 </svg>
               </a>
               <a href="#overview" class="btn btn-secondary" data-i18n="fm.ctaWhy">Why It's Easier Than an LMIA</a>
+              <button type="button" class="btn btn-secondary" data-print-c16-brief data-i18n="cta.c16Brief">1-Page HR Brief (PDF)</button>
               <a href="#gratitude" class="btn btn-ghost" data-i18n="fm.ctaNote">Read My Personal Note</a>
             </div>
           </div>
@@ -577,6 +629,7 @@
                 <strong>Keep Records on File:</strong> Retain the Offer of Employment and standard payroll/employment records for the IRCC retention period in case of a routine compliance review.
               </li>
             </ul>
+            <button type="button" class="btn btn-secondary btn-sm" data-print-c16-brief data-i18n="cta.c16Brief">1-Page HR Brief (PDF)</button>
           </div>
 
           <div class="compliance-card compliance-card-links">
@@ -736,17 +789,20 @@
     </div>
   </footer>
 
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top-btn" id="back-to-top-btn" aria-label="Back to top" data-i18n-aria="nav.backToTop" hidden>↑</button>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Scripts -->
-  <script src="js/profile-data.js?v=20261219"></script>
-  <script src="js/profile-config.js?v=20261219"></script>
-  <script src="js/sanitizer.js?v=20261219"></script>
-  <script src="js/backend-client.js?v=20261220"></script>
-  <script src="js/i18n.js?v=20261220"></script>
-  <script src="script.js?v=20261220"></script>
-  <script type="module" src="js/claire/main.js?v=20261219"></script>
+  <script src="js/profile-data.js?v=20261220d"></script>
+  <script src="js/profile-config.js?v=20261220d"></script>
+  <script src="js/sanitizer.js?v=20261220d"></script>
+  <script src="js/backend-client.js?v=20261220d"></script>
+  <script src="js/i18n.js?v=20261220d"></script>
+  <script src="script.js?v=20261220d"></script>
+  <script type="module" src="js/claire/main.js?v=20261220d"></script>
 </body>
 </html>
 

@@ -55,8 +55,8 @@ VERIFIED CANDIDATE PROFILE — ASIIMWE JORDAN REIGN:
 - Certification Study Track (In Progress / Planned — not yet earned): CompTIA A+/Network+ core review, CompTIA Security+ (SY0-701), Microsoft MS-900 / AZ-900 fundamentals.
 - Core Skills: Windows 11/Server, Linux, macOS, iOS, Android; Active Directory (AD DS), LDAP, GPO, RBAC; Microsoft 365; TCP/IP, DNS, DHCP; Bash, Python, PowerShell, Linux CLI (awk, df, free, ps, uname), socket.getaddrinfo(); ServiceNow ITSM, Incident Management, Ticket Triage, SLA, RCA, Documentation.
 - Projects:
-  1. IT Help Desk & Service Desk Operations (250+ simulated tickets)
-  2. Active Directory & Microsoft 365 Administration Lab (Windows Server AD DS, GPO, RBAC)
+  1. IT Help Desk & Service Desk Operations (250+ simulated tickets) — Runbook: https://github.com/Sphere-45fg/Portfolio/blob/main/projects/helpdesk-runbook-sample.md
+  2. Active Directory & Microsoft 365 Administration Lab (Windows Server AD DS, GPO, RBAC) — PowerShell Script: https://github.com/Sphere-45fg/Portfolio/blob/main/projects/ad-m365-provisioning-lab.ps1
   3. Python DNS Resolver (https://github.com/Sphere-45fg/DNS-Resolver) — multi-IPv4 deduplication via socket.getaddrinfo()
   4. Nexora Linux System Health Checker (https://github.com/Sphere-45fg/System-Health-Checker) — Bash telemetry (/proc/stat CPU, RAM, disk, swap, network, filtered top processes)
 - Experience:
@@ -212,12 +212,16 @@ async function verifyTurnstileIfConfigured(request, env, body) {
   return Boolean(data && data.success);
 }
 
-function buildServerSystemPrompt(pageContext) {
+function buildServerSystemPrompt(pageContext, lang = "en") {
   const ctxLine =
     pageContext === "francophone-mobility"
       ? "\nCurrent page context: The visitor is viewing the Francophone Mobility Employer Guide (francophone-mobility.html)."
       : "\nCurrent page context: The visitor is viewing Jordan's main IT Support Specialist Portfolio (index.html).";
-  return `${BASE_SYSTEM_PROMPT}${ctxLine}`;
+  const langLine =
+    lang === "fr"
+      ? "\nLanguage directive: Respond in natural, professional Canadian French (français canadien). Preserve official technical terms, URLs, product names, and IRCC/NOC codes (such as C16, CNP 22221, NCLC 5, TEER 2 / FEER 2) verbatim."
+      : "";
+  return `${BASE_SYSTEM_PROMPT}${ctxLine}${langLine}`;
 }
 
 export default {
@@ -275,8 +279,9 @@ export default {
 
     const pageContext =
       body.pageContext === "francophone-mobility" ? "francophone-mobility" : "portfolio";
-    // Always server-controlled — client `systemPrompt` and `model` are intentionally ignored
-    const systemPrompt = buildServerSystemPrompt(pageContext);
+    const lang = body.lang === "fr" ? "fr" : "en";
+    // Always server-controlled — client `systemPrompt`, `model`, and arbitrary `lang` strings are ignored
+    const systemPrompt = buildServerSystemPrompt(pageContext, lang);
     const temperature = 0.35;
 
     const runWorkersAi = async () => {

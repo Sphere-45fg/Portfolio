@@ -92,15 +92,42 @@
     "sec.experience.eyebrow": "05 · Expérience et forces transférables",
     "sec.experience.title": "Expérience pertinente",
     "sec.coursework.eyebrow": "06 · Perfectionnement continu",
-    "sec.coursework.title": "Formations spécialisées et apprentissage autonome",
+    "sec.coursework.title": "Formations, laboratoires pratiques et CTF opérationnels",
+    "sec.coursework.desc":
+      "Cours suivis en autonomie, laboratoires Hack The Box en direct et défis ServiceNow / diagnostic réseau regroupés dans une vue compacte.",
+    "tabs.courses": "Cours (9)",
+    "tabs.labs": "Labos pratiques (3)",
+    "tabs.ctfs": "CTF et simulations (3)",
     "sec.training.eyebrow": "07 · Formation pratique",
     "sec.training.title": "Modules de laboratoire pratique et fondamentaux techniques",
     "sec.ctfs.eyebrow": "08 · CTF et laboratoires opérationnels",
     "sec.ctfs.title": "CTF, simulations Help Desk et laboratoires réseau",
-    "sec.credentials.eyebrow": "09 · Études et admissibilité",
+    "sec.credentials.eyebrow": "07 · Études et admissibilité",
     "sec.credentials.title": "Éducation, langues et autorisation de travail",
-    "sec.contact.eyebrow": "10 · Entrons en contact",
+    "sec.contact.eyebrow": "08 · Entrons en contact",
     "sec.contact.title": "Prêt à contribuer à votre équipe de soutien informatique",
+
+    "cta.c16Brief": "Fiche RH 1 page (PDF)",
+    "nav.backToTop": "Retour en haut",
+
+    "jd.openBtn": "Comparer une offre",
+    "jd.eyebrow": "Analyse instantanée d'adéquation",
+    "jd.title": "Comparateur d'offre d'emploi",
+    "jd.trySample": "Essayer un exemple :",
+    "jd.sample1": "Exemple : Help Desk TI (Toronto)",
+    "jd.sample2": "Exemple : Analyste centre de services bilingue",
+    "jd.label": "Coller une description de poste",
+    "jd.placeholder":
+      "Collez les exigences (ex. Windows 11, Active Directory, Microsoft 365, ServiceNow, DNS/DHCP, bilingue EN/FR)...",
+    "jd.clear": "Effacer",
+    "jd.analyze": "Analyser l'adéquation",
+    "jd.matchedHeading": "Compétences et acquis correspondants",
+    "jd.gapsHeading": "Domaines spécialisés hors du profil actuel",
+    "jd.proofHeading": "Projets pertinents et titres vérifiés",
+    "jd.c16Note":
+      "Avantage embauche Canada : admissible au programme Mobilité francophone dispensé d'EIMT (Code C16) hors Québec — les postes TI en anglais sont admissibles (frais de 230 $ CA, CNP 22221 · FEER 2).",
+    "jd.copySummary": "Copier le résumé",
+    "jd.contactJordan": "Contacter Jordan",
 
     "contact.formTitle": "Envoyer un message direct",
     "contact.formIntro":
@@ -835,6 +862,18 @@
     document.title = titleSet[normalized];
 
     translateDom(document, normalized);
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (el.dataset.i18nAriaEn === undefined) {
+        el.dataset.i18nAriaEn = el.getAttribute("aria-label") || "";
+      }
+      if (normalized === "fr" && Object.prototype.hasOwnProperty.call(FR_KEYS, key)) {
+        el.setAttribute("aria-label", FR_KEYS[key]);
+      } else {
+        el.setAttribute("aria-label", el.dataset.i18nAriaEn);
+      }
+    });
 
     document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
       btn.setAttribute("data-active-lang", normalized);

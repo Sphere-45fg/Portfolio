@@ -40,7 +40,7 @@
     rel="stylesheet" />
 
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=20261220c" />
+  <link rel="stylesheet" href="styles.css?v=20261220d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -167,6 +167,9 @@
         </div>
       </div>
     </nav>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
   </header>
 
   <main id="main-content">
@@ -202,8 +205,11 @@
             <div>
               <strong data-i18n="hero.c16Title">Francophone Mobility Pathway · LMIA-Exempt (Code C16)</strong>
               <p data-i18n="hero.c16Body">Eligible for an employer-specific Canadian work permit outside Quebec once matched with a qualifying job offer (English IT roles qualify) · Verified English C1 Advanced &amp; French B1 (TCF Canada / NCLC 5 Speaking &amp; Listening).</p>
-              <a href="francophone-mobility.html" class="pathway-guide-link" data-i18n="hero.c16Link">For Employers: How to hire me without an
-                LMIA (5-step guide) →</a>
+              <div class="pathway-actions-row">
+                <a href="francophone-mobility.html" class="pathway-guide-link" data-i18n="hero.c16Link">For Employers: How to hire me without an
+                  LMIA (5-step guide) →</a>
+                <button type="button" class="btn btn-secondary btn-xs" data-print-c16-brief data-i18n="cta.c16Brief">1-Page HR Brief (PDF)</button>
+              </div>
             </div>
           </div>
 
@@ -604,15 +610,20 @@
             </p>
           </div>
 
-          <div class="skill-search-wrap">
-            <label for="skill-search" class="sr-only">Filter technical skills</label>
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="skill-search" class="skill-search-input"
-              placeholder="Search skills (e.g. Active Directory, DNS, Bash)..." autocomplete="off" />
+          <div class="skills-toolbar">
+            <div class="skill-search-wrap">
+              <label for="skill-search" class="sr-only">Filter technical skills</label>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="skill-search" class="skill-search-input"
+                placeholder="Search skills (e.g. Active Directory, DNS, Bash)..." autocomplete="off" />
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="open-jd-matcher-btn" data-i18n="jd.openBtn">
+              Match Job Description
+            </button>
           </div>
         </div>
 
@@ -1059,30 +1070,52 @@
     </section>
 
     <!-- ===================================================================
-         CONTINUOUS LEARNING & TECHNICAL COURSEWORK
+         CONSOLIDATED TRAINING, HANDS-ON LABS & CTFs (TABBED SHOWCASE)
          =================================================================== -->
     <section class="section section-alt" id="coursework">
       <div class="container">
-        <div class="section-header section-header-row">
-          <div>
-            <span class="section-eyebrow" data-i18n="sec.coursework.eyebrow">06 · Continuous Technical Growth</span>
-            <h2 class="section-title" data-i18n="sec.coursework.title">Specialized Courses &amp; Self-Directed Training</h2>
-            <p class="section-desc">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="sec.coursework.eyebrow">06 · Continuous Technical Growth</span>
+          <h2 class="section-title" data-i18n="sec.coursework.title">Training, Hands-On Labs &amp; Operational CTFs</h2>
+          <p class="section-desc" data-i18n="sec.coursework.desc">
+            Self-directed coursework, live Hack The Box administration labs, and real-world ServiceNow and network
+            fault-isolation challenges organized into one compact view.
+          </p>
+        </div>
+
+        <div class="learning-tabs" role="tablist" aria-label="Training, labs, and CTFs">
+          <button type="button" class="learning-tab is-active" role="tab" id="tab-courses"
+            aria-selected="true" aria-controls="panel-courses" data-learning-tab="courses" data-i18n="tabs.courses">
+            Courses (9)
+          </button>
+          <button type="button" class="learning-tab" role="tab" id="tab-labs"
+            aria-selected="false" aria-controls="practical-training" tabindex="-1" data-learning-tab="labs" data-i18n="tabs.labs">
+            Hands-On Labs (3)
+          </button>
+          <button type="button" class="learning-tab" role="tab" id="tab-ctfs"
+            aria-selected="false" aria-controls="ctfs-labs" tabindex="-1" data-learning-tab="ctfs" data-i18n="tabs.ctfs">
+            CTFs &amp; Simulations (3)
+          </button>
+        </div>
+
+        <!-- Panel 1: Specialized Courses (9) -->
+        <div class="learning-panel is-entering" id="panel-courses" role="tabpanel" aria-labelledby="tab-courses"
+          data-learning-panel="courses">
+          <div class="learning-panel-toolbar">
+            <p class="learning-panel-note">
               Dedicated independent study across enterprise routing/switching, defensive security, Linux administration,
               and scripting.
             </p>
+            <div class="filter-pills" role="group" aria-label="Filter courses by category">
+              <button type="button" class="filter-pill is-active" data-course-filter="all">All (9)</button>
+              <button type="button" class="filter-pill" data-course-filter="networking">Networking (4)</button>
+              <button type="button" class="filter-pill" data-course-filter="security">Security (2)</button>
+              <button type="button" class="filter-pill" data-course-filter="linux-scripting">Linux &amp; Scripting
+                (3)</button>
+            </div>
           </div>
 
-          <div class="filter-pills" role="group" aria-label="Filter courses by category">
-            <button type="button" class="filter-pill is-active" data-course-filter="all">All (9)</button>
-            <button type="button" class="filter-pill" data-course-filter="networking">Networking (4)</button>
-            <button type="button" class="filter-pill" data-course-filter="security">Security (2)</button>
-            <button type="button" class="filter-pill" data-course-filter="linux-scripting">Linux &amp; Scripting
-              (3)</button>
-          </div>
-        </div>
-
-        <div class="courses-grid" id="courses-grid">
+          <div class="courses-grid" id="courses-grid">
           <!-- Networking -->
           <article class="course-card" data-course-category="networking">
             <div class="course-top">
@@ -1224,25 +1257,20 @@
             <p class="course-note">Core Python programming, control flow, functions, error handling, and practical IT
               automation scripting.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         PRACTICAL TRAINING (HACK THE BOX ACADEMY)
-         =================================================================== -->
-    <section class="section" id="practical-training">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="sec.training.eyebrow">07 · Practical Training</span>
-          <h2 class="section-title" data-i18n="sec.training.title">Hands-On Lab Modules &amp; Technical Fundamentals</h2>
-          <p class="section-desc">
-            Interactive, lab-verified system administration and shell scripting modules completed inside live Hack The
-            Box environments.
-          </p>
+          </div>
         </div>
 
-        <div class="lab-grid">
+        <!-- Panel 2: Practical Training (Hack The Box Academy) -->
+        <div class="learning-panel" id="practical-training" role="tabpanel" aria-labelledby="tab-labs"
+          data-learning-panel="labs" hidden>
+          <div class="learning-panel-toolbar">
+            <p class="learning-panel-note">
+              Interactive, lab-verified system administration and shell scripting modules completed inside live Hack The
+              Box environments.
+            </p>
+          </div>
+
+          <div class="lab-grid">
           <article class="lab-card">
             <div class="lab-card-head">
               <div class="lab-brand">
@@ -1305,25 +1333,20 @@
               <span>Diagnostics</span>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         CTFs & OPERATIONAL LABS
-         =================================================================== -->
-    <section class="section section-alt" id="ctfs-labs">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow" data-i18n="sec.ctfs.eyebrow">08 · CTFs &amp; Operational Labs</span>
-          <h2 class="section-title" data-i18n="sec.ctfs.title">CTFs, Help Desk Simulations &amp; Network Labs</h2>
-          <p class="section-desc">
-            Real-world troubleshooting challenges spanning enterprise ITSM ticketing, seasonal cybersecurity CTFs, and
-            structured network fault-isolation labs.
-          </p>
+          </div>
         </div>
 
-        <div class="lab-grid">
+        <!-- Panel 3: CTFs & Operational Labs -->
+        <div class="learning-panel" id="ctfs-labs" role="tabpanel" aria-labelledby="tab-ctfs"
+          data-learning-panel="ctfs" hidden>
+          <div class="learning-panel-toolbar">
+            <p class="learning-panel-note">
+              Real-world troubleshooting challenges spanning enterprise ITSM ticketing, seasonal cybersecurity CTFs, and
+              structured network fault-isolation labs.
+            </p>
+          </div>
+
+          <div class="lab-grid">
           <article class="lab-card">
             <div class="lab-card-head">
               <div class="lab-brand">
@@ -1388,6 +1411,7 @@
               <span>Connectivity</span>
             </div>
           </article>
+          </div>
         </div>
       </div>
     </section>
@@ -1398,7 +1422,7 @@
     <section class="section" id="credentials">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow" data-i18n="sec.credentials.eyebrow">09 · Academic &amp; Eligibility Details</span>
+          <span class="section-eyebrow" data-i18n="sec.credentials.eyebrow">07 · Academic &amp; Eligibility Details</span>
           <h2 class="section-title" data-i18n="sec.credentials.title">Education, Languages &amp; Work Authorization</h2>
         </div>
 
@@ -1478,6 +1502,7 @@
             </p>
             <a href="francophone-mobility.html" class="pathway-pill pathway-pill-link">Read Employer Hiring Guide (C16)
               →</a>
+            <button type="button" class="btn btn-secondary btn-xs" data-print-c16-brief data-i18n="cta.c16Brief">1-Page HR Brief (PDF)</button>
           </article>
         </div>
       </div>
@@ -1489,7 +1514,7 @@
     <section class="section section-alt" id="contact">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow" data-i18n="sec.contact.eyebrow">10 · Let's Connect</span>
+          <span class="section-eyebrow" data-i18n="sec.contact.eyebrow">08 · Let's Connect</span>
           <h2 class="section-title" data-i18n="sec.contact.title">Ready to Contribute to Your IT Support Team</h2>
           <p class="section-desc">
             Looking for an eager, certified, bilingual IT Support Specialist who takes ownership of every ticket? Reach
@@ -1781,20 +1806,113 @@
     </div>
   </dialog>
 
+  <!-- =====================================================================
+       JOB DESCRIPTION FIT MATCHER MODAL (Native <dialog>)
+       ===================================================================== -->
+  <dialog class="native-modal jd-dialog" id="jd-matcher-modal" aria-labelledby="jd-modal-title">
+    <div class="modal-header">
+      <div>
+        <span class="modal-category" data-i18n="jd.eyebrow">Instant Role Fit Analysis</span>
+        <h2 id="jd-modal-title" data-i18n="jd.title">Job Description Fit Matcher</h2>
+      </div>
+      <button type="button" class="icon-btn modal-close" id="jd-modal-close" aria-label="Close job matcher modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="jd-body">
+      <div class="jd-samples">
+        <span class="jd-samples-label" data-i18n="jd.trySample">Try a sample:</span>
+        <button type="button" class="btn btn-secondary btn-xs" data-jd-sample="helpdesk" data-i18n="jd.sample1">
+          Sample: IT Help Desk (Toronto)
+        </button>
+        <button type="button" class="btn btn-secondary btn-xs" data-jd-sample="bilingual" data-i18n="jd.sample2">
+          Sample: Bilingual Service Desk Analyst
+        </button>
+      </div>
+
+      <div class="form-field">
+        <label for="jd-input" data-i18n="jd.label">Paste a Job Description</label>
+        <textarea id="jd-input" class="jd-textarea" rows="5"
+          data-i18n-placeholder="jd.placeholder"
+          placeholder="Paste requirements (e.g. Windows 11, Active Directory, Microsoft 365, ServiceNow, DNS/DHCP, bilingual EN/FR)..."></textarea>
+      </div>
+
+      <div class="jd-actions">
+        <span class="jd-error" id="jd-error" role="alert"></span>
+        <div class="resume-dl-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="jd-clear-btn" data-i18n="jd.clear">Clear</button>
+          <button type="button" class="btn btn-primary btn-sm" id="jd-analyze-btn" data-i18n="jd.analyze">Analyze Match</button>
+        </div>
+      </div>
+
+      <div class="jd-results" id="jd-results" hidden>
+        <div class="jd-score-card">
+          <div class="jd-ring-wrap">
+            <svg class="jd-ring-svg" viewBox="0 0 84 84" aria-hidden="true">
+              <circle class="jd-ring-bg" cx="42" cy="42" r="36"></circle>
+              <circle class="jd-ring-progress" id="jd-ring-progress" cx="42" cy="42" r="36"></circle>
+            </svg>
+            <span class="jd-score-num" id="jd-score-num">0%</span>
+          </div>
+          <div class="jd-verdict">
+            <h3 id="jd-verdict-title">Role Match Summary</h3>
+            <p id="jd-verdict-desc"></p>
+          </div>
+        </div>
+
+        <div class="jd-block">
+          <h4 data-i18n="jd.matchedHeading">Matched Skills &amp; Competencies</h4>
+          <div class="jd-tags" id="jd-matched-skills"></div>
+        </div>
+
+        <div class="jd-block" id="jd-gaps-block" hidden>
+          <h4 data-i18n="jd.gapsHeading">Specialized Areas Outside Current Profile</h4>
+          <div class="jd-tags" id="jd-gap-skills"></div>
+        </div>
+
+        <div class="jd-block">
+          <h4 data-i18n="jd.proofHeading">Relevant Projects &amp; Verified Credentials</h4>
+          <ul class="jd-proof-list" id="jd-matched-proof"></ul>
+        </div>
+
+        <p class="jd-c16-note" id="jd-c16-note" data-i18n="jd.c16Note">
+          Canadian Hiring Bonus: Eligible for LMIA-exempt Francophone Mobility Program (Code C16) outside Quebec — English IT roles qualify ($230 CAD compliance fee, NOC 22221 · TEER 2).
+        </p>
+
+        <div class="jd-result-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="jd-copy-summary-btn" data-i18n="jd.copySummary">
+            Copy Match Summary
+          </button>
+          <a href="#contact" class="btn btn-primary btn-sm" id="jd-contact-btn" data-i18n="jd.contactJordan">
+            Contact Jordan
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top-btn" id="back-to-top-btn" aria-label="Back to top" data-i18n-aria="nav.backToTop" hidden>↑</button>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Modular Scripts (Cache-Busted) -->
-  <script src="js/profile-data.js?v=20261219"></script>
-  <script src="js/profile-config.js?v=20261219"></script>
-  <script src="js/sanitizer.js?v=20261219"></script>
-  <script src="js/backend-client.js?v=20261219"></script>
-  <script src="js/docx-exporter.js?v=20261219"></script>
-  <script src="js/resume-store.js?v=20261219"></script>
-  <script src="js/resume-auth.js?v=20261220"></script>
-  <script src="js/i18n.js?v=20261220"></script>
-  <script src="script.js?v=20261220"></script>
-  <script type="module" src="js/claire/main.js?v=20261219"></script>
+  <script src="js/profile-data.js?v=20261220d"></script>
+  <script src="js/profile-config.js?v=20261220d"></script>
+  <script src="js/sanitizer.js?v=20261220d"></script>
+  <script src="js/backend-client.js?v=20261220d"></script>
+  <script src="js/docx-exporter.js?v=20261220d"></script>
+  <script src="js/resume-store.js?v=20261220d"></script>
+  <script src="js/resume-auth.js?v=20261220d"></script>
+  <script src="js/i18n.js?v=20261220d"></script>
+  <script src="script.js?v=20261220d"></script>
+  <script type="module" src="js/claire/main.js?v=20261220d"></script>
 </body>
 
 </html>

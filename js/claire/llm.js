@@ -51,12 +51,19 @@ export async function callLiveLLM(conversationTurns, cfg) {
   let lastError = new Error("LLM_UNREACHABLE");
   for (const ep of endpoints) {
     try {
+      const activeLang =
+        typeof window !== "undefined" &&
+        window.PortfolioI18n &&
+        window.PortfolioI18n.getLanguage() === "fr"
+          ? "fr"
+          : "en";
       const res = await fetch(ep.url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: recentTurns,
-          pageContext: cfg.pageContext
+          pageContext: cfg.pageContext,
+          lang: activeLang
         })
       });
 

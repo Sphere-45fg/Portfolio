@@ -204,7 +204,7 @@
         repoBtn.href = pCfg.repoUrl;
         repoBtn.target = "_blank";
         repoBtn.rel = "noopener noreferrer";
-        repoBtn.textContent = "GitHub Repo ↗";
+        repoBtn.textContent = pCfg.secondaryLabel || "GitHub Repo ↗";
       }
     });
   }
@@ -300,9 +300,10 @@
       );
       output.appendChild(prompt);
 
-      data.lines.forEach((item) => {
+      data.lines.forEach((item, idx) => {
         const line = document.createElement("div");
         line.className = "term-line";
+        line.style.setProperty("--term-delay", `${idx * 35}ms`);
         if (item.dim) {
           line.appendChild(Object.assign(document.createElement("span"), { className: "term-dim", textContent: item.dim }));
         } else if (item.prefix) {
@@ -917,6 +918,532 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     11. TABBED TRAINING, HANDS-ON LABS & CTFs SHOWCASE
+     -------------------------------------------------------------------------- */
+  function initLearningTabs() {
+    const tabs = Array.from(document.querySelectorAll("[data-learning-tab]"));
+    const panels = Array.from(document.querySelectorAll("[data-learning-panel]"));
+    if (!tabs.length || !panels.length) return;
+
+    function activateTab(tabKey, focusTab = false) {
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute("data-learning-tab") === tabKey;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focusTab) tab.focus();
+      });
+
+      panels.forEach((panel) => {
+        const active = panel.getAttribute("data-learning-panel") === tabKey;
+        panel.hidden = !active;
+        panel.classList.remove("is-entering");
+        if (active) {
+          void panel.offsetWidth;
+          panel.classList.add("is-entering");
+          // Immediately reveal any scroll-reveal items inside the newly shown tab panel
+          panel.querySelectorAll(".reveal-item").forEach((el) => el.classList.add("is-revealed"));
+        }
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => {
+        activateTab(tab.getAttribute("data-learning-tab"));
+      });
+      tab.addEventListener("keydown", (e) => {
+        let nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabs.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          activateTab(tabs[nextIdx].getAttribute("data-learning-tab"), true);
+        }
+      });
+    });
+
+    function syncFromHash(hash, shouldScroll = false) {
+      const target = hash === "#practical-training" ? "labs" : hash === "#ctfs-labs" ? "ctfs" : "";
+      if (!target) return;
+      activateTab(target);
+      if (shouldScroll) {
+        const sec = document.getElementById("coursework");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    document.querySelectorAll('a[href="#practical-training"], a[href="#ctfs-labs"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const hash = link.getAttribute("href");
+        syncFromHash(hash, true);
+        if (window.history && typeof window.history.replaceState === "function") {
+          window.history.replaceState(null, "", hash);
+        }
+      });
+    });
+
+    window.addEventListener("hashchange", () => syncFromHash(window.location.hash, false));
+    syncFromHash(window.location.hash, false);
+  }
+
+  /* --------------------------------------------------------------------------
+     12. INTERACTIVE JOB DESCRIPTION FIT MATCHER (<dialog>)
+     -------------------------------------------------------------------------- */
+  function initJdMatcher() {
+    const openBtn = document.getElementById("open-jd-matcher-btn");
+    const modal = document.getElementById("jd-matcher-modal");
+    const closeBtn = document.getElementById("jd-modal-close");
+    const input = document.getElementById("jd-input");
+    const analyzeBtn = document.getElementById("jd-analyze-btn");
+    const clearBtn = document.getElementById("jd-clear-btn");
+    const errorEl = document.getElementById("jd-error");
+    const results = document.getElementById("jd-results");
+    const ring = document.getElementById("jd-ring-progress");
+    const scoreNum = document.getElementById("jd-score-num");
+    const verdictTitle = document.getElementById("jd-verdict-title");
+    const verdictDesc = document.getElementById("jd-verdict-desc");
+    const matchedSkillsEl = document.getElementById("jd-matched-skills");
+    const gapsBlock = document.getElementById("jd-gaps-block");
+    const gapSkillsEl = document.getElementById("jd-gap-skills");
+    const proofListEl = document.getElementById("jd-matched-proof");
+    const copyBtn = document.getElementById("jd-copy-summary-btn");
+    const contactBtn = document.getElementById("jd-contact-btn");
+
+    if (!openBtn || !modal || !input || !analyzeBtn || !results) return;
+
+    const SAMPLES = {
+      helpdesk:
+        "We are hiring a Tier 1 IT Help Desk Technician in Toronto, ON. Responsibilities include Windows 11 troubleshooting, Microsoft 365 user support, Active Directory password resets and GPO basics, ServiceNow ticketing with SLA tracking, DNS/DHCP/TCP-IP network diagnostics, hardware setup, and clear end-user documentation.",
+      bilingual:
+        "Seeking a Bilingual (English/French) Service Desk Analyst outside Quebec to support enterprise users across Windows, macOS, iOS/Android, Active Directory (AD DS/RBAC), Microsoft 365, and remote support. Experience with PowerShell, Python, or Bash scripting and incident triage / root cause analysis is an asset."
+    };
+
+    const MATCH_CATALOG = [
+      { label: "Windows 11 / OS Support", re: /\b(windows|win\s*11|win\s*10|desktop support|endpoint)\b/i, proof: "Google IT Support & Microsoft IT Support Specialist; 250+ simulated tickets" },
+      { label: "Microsoft 365 / M365", re: /\b(microsoft\s*365|m365|office\s*365|o365|outlook|teams|entra|azure ad)\b/i, proof: "Active Directory & Microsoft 365 Administration Lab" },
+      { label: "Active Directory / AD DS", re: /\b(active directory|\bad ds\b|\bldap\b|password reset|unlock|user provisioning|ou\b)\b/i, proof: "PowerShell AD DS Provisioning & Lockout Lab (ad-m365-provisioning-lab.ps1)" },
+      { label: "Group Policy (GPO)", re: /\b(group policy|\bgpo\b)\b/i, proof: "Windows Server AD DS Lab — GPO baseline testing" },
+      { label: "RBAC & Access Control", re: /\b(rbac|role[- ]based|least privilege|security group|access control|iam)\b/i, proof: "AD DS & M365 Lab — RBAC security groups & Google Cybersecurity" },
+      { label: "ServiceNow / Ticketing & ITSM", re: /\b(servicenow|ticket(?:ing|s)?|itsm|jira|zendesk|freshservice|incident management|triage)\b/i, proof: "250+ simulated tickets + ServiceNow Help Desk Labs (helpdesk-runbook-sample.md)" },
+      { label: "SLA, Escalation & RCA", re: /\b(\bsla\b|escalation|root cause|\brca\b|documentation|knowledge base|\bkb\b)\b/i, proof: "Tier 1 / 1.5 Service Desk Incident Triage Runbook (KB-108)" },
+      { label: "DNS, DHCP & TCP/IP", re: /\b(dns|dhcp|tcp\/ip|network(?:ing)?|ip address|subnet|vlan|ccna|junos)\b/i, proof: "Python DNS Resolver CLI (dns_resolver.py) + CCNA/JNCIA coursework" },
+      { label: "Linux Administration", re: /\b(linux|ubuntu|centos|debian|red hat|shell|cli)\b/i, proof: "Nexora Linux Health Monitor (nexora-health-check.sh) + Hack The Box Linux" },
+      { label: "macOS / Mobile (iOS & Android)", re: /\b(macos|mac\b|apple|ios|android|mobile device)\b/i, proof: "Cross-platform endpoint support across macOS, iOS, and Android" },
+      { label: "PowerShell Scripting", re: /\b(powershell)\b/i, proof: "Active Directory PowerShell toolkit (ad-m365-provisioning-lab.ps1)" },
+      { label: "Python Automation", re: /\b(python)\b/i, proof: "Python DNS Resolver (dns_resolver.py) + Blue Team Python study" },
+      { label: "Bash / Shell Scripting", re: /\b(bash|shell script)\b/i, proof: "Nexora Linux Health Checker (nexora-health-check.sh)" },
+      { label: "Hardware & Remote Support", re: /\b(hardware|printer|peripheral|laptop|remote support|on[- ]site|lab technician)\b/i, proof: "School Assistant Computer Lab Technician — Saviour High School" },
+      { label: "Cybersecurity Fundamentals", re: /\b(security|cyber|firewall|fortinet|nse|malware|phishing|hardening|siem|log analysis)\b/i, proof: "Google Cybersecurity Certificate + Fortinet NSE 1–3 (Credly verified)" },
+      { label: "Bilingual (EN / FR · NCLC 5)", re: /\b(bilingual|french|francophone|français|francais|nclc|tcf)\b/i, proof: "Verified English C1 (EF SET) & French B1 (TCF Canada · NCLC 5)" },
+      { label: "Customer Empathy & Help Desk", re: /\b(help\s*desk|service\s*desk|tier\s*1|customer service|customer support|communication|de[- ]escalation|empathetic|user support)\b/i, proof: "Retail Sales Associate (2023–Present) & School Lab Tech support" }
+    ];
+
+    const GAP_CATALOG = [
+      { label: "VMware / Hyper-V Virtualization", re: /\b(vmware|esxi|vsphere|hyper-v)\b/i },
+      { label: "Intune / JAMF MDM", re: /\b(intune|jamf|sccm|mecm|\bmdm\b)\b/i },
+      { label: "AWS / GCP Production Cloud", re: /\b(\baws\b|google cloud|\bgcp\b|terraform|kubernetes)\b/i },
+      { label: "Cisco / Fortigate Hardware Admin", re: /\b(fortigate|palo alto|meraki|cisco ios)\b/i },
+      { label: "ITIL v4 Certification", re: /\b(itil)\b/i }
+    ];
+
+    let lastTrigger = null;
+    let lastSummaryText = "";
+
+    function openMatcher(trigger) {
+      lastTrigger = trigger || document.activeElement;
+      if (!modal.open) modal.showModal();
+      input.focus();
+    }
+
+    function closeMatcher() {
+      if (modal.open) modal.close();
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+    }
+
+    function runMatch() {
+      const text = input.value.trim();
+      const isFr = window.PortfolioI18n && window.PortfolioI18n.getLanguage() === "fr";
+      if (text.length < 12) {
+        errorEl.textContent = isFr
+          ? "Veuillez coller au moins une courte description de poste ou utiliser un exemple."
+          : "Please paste a short job description or pick a sample above.";
+        results.hidden = true;
+        input.focus();
+        return;
+      }
+      errorEl.textContent = "";
+
+      const matched = MATCH_CATALOG.filter((item) => item.re.test(text));
+      const gaps = GAP_CATALOG.filter((item) => item.re.test(text));
+
+      const totalDetected = matched.length + gaps.length;
+      const pct = totalDetected > 0 ? Math.min(98, Math.round((matched.length / totalDetected) * 100)) : 0;
+
+      const circumference = 226.19;
+      const offset = circumference - (pct / 100) * circumference;
+
+      results.hidden = false;
+      scoreNum.textContent = `${pct}%`;
+      if (ring) {
+        ring.style.setProperty("--ring-offset", String(circumference));
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            ring.style.setProperty("--ring-offset", offset.toFixed(2));
+          });
+        });
+      }
+
+      if (totalDetected === 0) {
+        verdictTitle.textContent = isFr ? "Mots-clés TI spécifiques non détectés" : "No specific IT keywords detected";
+        verdictDesc.textContent = isFr
+          ? "Essayez de coller les exigences techniques (ex. Windows 11, Active Directory, Microsoft 365, ServiceNow, DNS/DHCP)."
+          : "Try pasting the technical requirements list (e.g. Windows 11, Active Directory, Microsoft 365, ServiceNow, DNS/DHCP).";
+      } else if (pct >= 80) {
+        verdictTitle.textContent = isFr ? "Très forte adéquation au poste" : "Strong Role Match";
+        verdictDesc.textContent = isFr
+          ? `${matched.length} sur ${totalDetected} exigences détectées correspondent directement au profil vérifié de Jordan.`
+          : `${matched.length} of ${totalDetected} detected requirements align directly with Jordan's verified profile.`;
+      } else if (pct >= 55) {
+        verdictTitle.textContent = isFr ? "Bonne adéquation de base" : "Solid Foundation Match";
+        verdictDesc.textContent = isFr
+          ? `${matched.length} compétences clés correspondent, avec quelques domaines spécialisés à approfondir à l'intégration.`
+          : `${matched.length} core skills match, with a few specialized areas noted honestly below.`;
+      } else {
+        verdictTitle.textContent = isFr ? "Adéquation partielle — bases transférables" : "Partial Match — Transferable Base";
+        verdictDesc.textContent = isFr
+          ? `${matched.length} compétences de base correspondent ; ce rôle demande également des outils spécialisés hors du profil actuel.`
+          : `${matched.length} foundational skills match; this role also asks for specialized tools outside Jordan's current profile.`;
+      }
+
+      matchedSkillsEl.textContent = "";
+      matched.forEach((m) => {
+        const sp = document.createElement("span");
+        sp.className = "jd-tag";
+        sp.textContent = `✓ ${m.label}`;
+        matchedSkillsEl.appendChild(sp);
+      });
+
+      if (gaps.length) {
+        gapsBlock.hidden = false;
+        gapSkillsEl.textContent = "";
+        gaps.forEach((g) => {
+          const sp = document.createElement("span");
+          sp.className = "jd-tag jd-tag-gap";
+          sp.textContent = g.label;
+          gapSkillsEl.appendChild(sp);
+        });
+      } else {
+        gapsBlock.hidden = true;
+      }
+
+      proofListEl.textContent = "";
+      const seenProofs = new Set();
+      matched.forEach((m) => {
+        if (seenProofs.has(m.proof) || seenProofs.size >= 5) return;
+        seenProofs.add(m.proof);
+        const li = document.createElement("li");
+        li.textContent = m.proof;
+        proofListEl.appendChild(li);
+      });
+
+      lastSummaryText = [
+        `Asiimwe Jordan Reign — Role Fit Summary (${pct}%)`,
+        `Matched (${matched.length}): ${matched.map((m) => m.label).join(", ") || "None detected"}`,
+        gaps.length ? `Outside current profile: ${gaps.map((g) => g.label).join(", ")}` : "No specialized gaps detected.",
+        "Canadian Pathway: LMIA-Exempt Francophone Mobility Program (Code C16, NOC 22221 TEER 2, $230 CAD compliance fee).",
+        `Contact: ${contactData.email || "kimsoft132@gmail.com"} | https://sphere-45fg.github.io/Portfolio/`
+      ].join("\n");
+    }
+
+    openBtn.addEventListener("click", () => openMatcher(openBtn));
+    if (closeBtn) closeBtn.addEventListener("click", closeMatcher);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeMatcher();
+    });
+    modal.addEventListener("close", () => {
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+    });
+
+    modal.querySelectorAll("[data-jd-sample]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-jd-sample");
+        if (SAMPLES[key]) {
+          input.value = SAMPLES[key];
+          runMatch();
+        }
+      });
+    });
+
+    analyzeBtn.addEventListener("click", runMatch);
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        errorEl.textContent = "";
+        results.hidden = true;
+        input.focus();
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        if (!lastSummaryText) return;
+        try {
+          await navigator.clipboard.writeText(lastSummaryText);
+          showToast("Match summary copied to clipboard ✓");
+        } catch {
+          showToast("Could not copy automatically — select text manually.");
+        }
+      });
+    }
+
+    if (contactBtn) {
+      contactBtn.addEventListener("click", () => {
+        closeMatcher();
+      });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     13. 1-CLICK CANADIAN HR C16 HIRING PACKET (PRINTABLE 1-PAGE PDF BRIEF)
+     -------------------------------------------------------------------------- */
+  function openC16ExecutiveBrief() {
+    const isFr = window.PortfolioI18n && window.PortfolioI18n.getLanguage() === "fr";
+    const email = esc(contactData.email || "kimsoft132@gmail.com");
+    const portfolio = esc(contactData.portfolioUrl || "https://sphere-45fg.github.io/Portfolio/");
+    const linkedin = esc(contactData.linkedin || "https://www.linkedin.com/in/asiimwe-jordan-080859365");
+
+    const html = `<!DOCTYPE html>
+<html lang="${isFr ? "fr" : "en"}">
+<head>
+  <meta charset="UTF-8" />
+  <title>${isFr ? "Fiche RH — Mobilité francophone (Code C16)" : "HR Brief — Francophone Mobility (Code C16)"} · Asiimwe Jordan Reign</title>
+  <style>
+    @page { size: letter; margin: 0.45in; }
+    * { box-sizing: border-box; }
+    body { font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #0a0d14; margin: 0; font-size: 9.5pt; line-height: 1.45; }
+    header { border-bottom: 2px solid #111827; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    h1 { margin: 0; font-size: 16pt; letter-spacing: -0.02em; }
+    .sub { color: #1d4ed8; font-weight: 700; font-size: 9.5pt; margin-top: 2px; }
+    .meta { text-align: right; font-size: 8.5pt; color: #4b5563; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .kpi { border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 10px; background: #f8f9fb; }
+    .kpi strong { display: block; font-size: 11.5pt; color: #111827; }
+    .kpi span { font-size: 7.5pt; color: #4b5563; }
+    h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.05em; color: #1d4ed8; margin: 12px 0 6px; border-bottom: 1px solid #e5e7eb; padding-bottom: 3px; }
+    ul, ol { margin: 4px 0 8px; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .box { border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px; }
+    footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid #d1d5db; font-size: 7.5pt; color: #6b7280; }
+    code { background: #eff6ff; color: #1d4ed8; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Asiimwe Jordan Reign</h1>
+      <div class="sub">${isFr ? "Fiche employeur RH (1 page) — Mobilité francophone (Code C16)" : "1-Page HR Executive Brief — Francophone Mobility (Code C16)"}</div>
+    </div>
+    <div class="meta">
+      <div>${isFr ? "Cible : Toronto, ON (Canada hors Québec)" : "Target: Toronto, ON (Outside Quebec)"}</div>
+      <div>${email}</div>
+      <div>${portfolio}</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="kpi"><strong>${isFr ? "Sans EIMT" : "No LMIA"}</strong><span>${isFr ? "Code de dispense IRCC C16" : "IRCC Exemption Code C16"}</span></div>
+    <div class="kpi"><strong>$230 CAD</strong><span>${isFr ? "Frais uniques de conformité" : "One-time compliance fee"}</span></div>
+    <div class="kpi"><strong>${isFr ? "Anglais OK" : "English OK"}</strong><span>${isFr ? "Poste en anglais admissible" : "English IT roles qualify"}</span></div>
+    <div class="kpi"><strong>NOC 22221</strong><span>${isFr ? "Soutien TI · FEER 2" : "User Support Tech · TEER 2"}</span></div>
+  </div>
+
+  <div class="two">
+    <div class="box">
+      <h2>${isFr ? "Admissibilité vérifiée du candidat" : "Pre-Verified Candidate Readiness"}</h2>
+      <ul>
+        <li><strong>${isFr ? "Français :" : "French:"}</strong> TCF Canada — NCLC 5 ${isFr ? "expression et compréhension orales (B1 CECR)" : "Speaking & Listening (B1 CEFR)"}</li>
+        <li><strong>${isFr ? "Anglais :" : "English:"}</strong> EF SET C1 ${isFr ? "Avancé" : "Advanced"} (65 / 100)</li>
+        <li><strong>${isFr ? "Certifications :" : "Certifications:"}</strong> Google IT Support, Microsoft IT Support Specialist, Google Cybersecurity, Fortinet NSE 1–3</li>
+        <li><strong>${isFr ? "Pratique :" : "Hands-On:"}</strong> 250+ ${isFr ? "billets simulés" : "simulated tickets"}, Windows 11/Server, AD DS/GPO/RBAC, M365, Linux/Bash, Python</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>${isFr ? "5 étapes employeur (< 1 heure)" : "5 Employer Steps (< 1 Hour)"}</h2>
+      <ol>
+        <li>${isFr ? "Offre d'emploi écrite hors Québec (ex. NOC 22221)." : "Extend a written IT Support offer outside Quebec (NOC 22221)."}</li>
+        <li>${isFr ? "Connexion au Portail des employeurs d'IRCC (CléGC / ARC)." : "Sign in to the IRCC Employer Portal (GCKey / Sign-In Partner)."}</li>
+        <li>${isFr ? "Soumettre l'offre avec le code de dispense" : "Submit Offer of Employment with code"} <code>C16</code>.</li>
+        <li>${isFr ? "Payer les frais de conformité de 230 $ CA (le candidat paie son permis)." : "Pay the $230 CAD compliance fee (candidate pays permit fees)."}</li>
+        <li>${isFr ? "Partager le numéro d'offre à 7 chiffres (AXXXXXXX)." : "Share the 7-digit Offer Number (AXXXXXXX) with Jordan."}</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>${isFr ? "Sources officielles du gouvernement du Canada" : "Official Government of Canada Links"}</h2>
+  <ul>
+    <li><strong>IRCC Mobilité francophone (C16):</strong> https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/francophone-mobility.html</li>
+    <li><strong>IRCC Employer Portal:</strong> https://www.canada.ca/en/immigration-refugees-citizenship/corporate/partners-service-providers/employer-portal.html</li>
+    <li><strong>LinkedIn:</strong> ${linkedin}</li>
+  </ul>
+
+  <footer>
+    ${isFr
+      ? "Document d'information préparé à partir des directives publiques d'IRCC — ne constitue pas un avis juridique. Veuillez confirmer les détails actuels sur Canada.ca."
+      : "Informational summary based on public IRCC guidance — not legal advice. Please confirm current portal instructions directly on Canada.ca."}
+  </footer>
+</body>
+</html>`;
+
+    let iframe = document.getElementById("c16-print-frame");
+    if (!iframe) {
+      iframe = document.createElement("iframe");
+      iframe.id = "c16-print-frame";
+      iframe.className = "sr-print-frame";
+      iframe.setAttribute("aria-hidden", "true");
+      document.body.appendChild(iframe);
+    }
+    const doc = iframe.contentDocument || iframe.contentWindow.document;
+    doc.open();
+    doc.write(html);
+    doc.close();
+    setTimeout(() => {
+      try {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      } catch {
+        showToast("Use your browser Print dialog (Ctrl+P) to save the HR Brief as PDF.");
+      }
+    }, 180);
+  }
+
+  function initC16ExecutiveBrief() {
+    document.querySelectorAll("[data-print-c16-brief]").forEach((btn) => {
+      btn.addEventListener("click", openC16ExecutiveBrief);
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     14. SCROLL PROGRESS, STAGGERED REVEAL, COUNTERS & BACK-TO-TOP
+     -------------------------------------------------------------------------- */
+  function initScrollEnhancements() {
+    const header = document.querySelector(".site-header");
+    const progressBar = document.getElementById("scroll-progress-bar");
+    const backToTop = document.getElementById("back-to-top-btn");
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let ticking = false;
+    function updateScrollUI() {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.max(0, Math.min(1, y / docHeight));
+      if (progressBar) progressBar.style.setProperty("--scroll-progress", ratio.toFixed(4));
+      if (header) header.classList.toggle("is-scrolled", y > 10);
+      if (backToTop) backToTop.hidden = y < 520;
+      ticking = false;
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      },
+      { passive: true }
+    );
+    updateScrollUI();
+
+    if (backToTop) {
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      });
+    }
+
+    if (reducedMotion || !("IntersectionObserver" in window)) return;
+
+    // Below-the-fold staggered card & header reveal (never hides above-the-fold LCP content)
+    const revealSelectors = [
+      ".section-header",
+      ".metric-item",
+      ".cert-card",
+      ".skill-group",
+      ".project-card",
+      ".timeline-item",
+      ".course-card",
+      ".lab-card",
+      ".credential-card",
+      ".compare-card",
+      ".fm-fact-card",
+      ".readiness-card",
+      ".step-card",
+      ".compliance-card",
+      ".contact-card"
+    ].join(", ");
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    const vh = window.innerHeight || 800;
+    document.querySelectorAll(revealSelectors).forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.96) return; // Already visible above the fold — leave crisp at opacity 1
+      const parent = el.parentElement;
+      const sibIdx = parent ? Array.from(parent.children).indexOf(el) : 0;
+      el.classList.add("reveal-item");
+      el.style.setProperty("--reveal-delay", `${Math.min(sibIdx % 4, 3) * 55}ms`);
+      revealObserver.observe(el);
+    });
+
+    // Animated Executive Metric Counters (runs once when metrics strip enters view)
+    const metricsStrip = document.querySelector(".metrics-strip");
+    if (metricsStrip) {
+      let counted = false;
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          if (counted || !entries.some((e) => e.isIntersecting)) return;
+          counted = true;
+          counterObserver.disconnect();
+          metricsStrip.querySelectorAll(".metric-value").forEach((el) => {
+            const raw = el.textContent.trim();
+            const match = raw.match(/^(\d+)([\s\S]*)$/);
+            if (!match) return;
+            const target = parseInt(match[1], 10);
+            const suffix = match[2] || "";
+            if (!Number.isFinite(target) || target <= 0) return;
+
+            const start = performance.now();
+            const duration = 850;
+            function step(now) {
+              const t = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = `${Math.round(target * eased)}${suffix}`;
+              if (t < 1) requestAnimationFrame(step);
+              else el.textContent = raw;
+            }
+            requestAnimationFrame(step);
+          });
+        },
+        { threshold: 0.25 }
+      );
+      counterObserver.observe(metricsStrip);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     hydrateFromConfig();
     initTheme();
@@ -924,10 +1451,14 @@
     initTerminal();
     initSkillSearch();
     initProjectModalAndLightbox();
+    initLearningTabs();
     initCourseFilters();
+    initJdMatcher();
+    initC16ExecutiveBrief();
     initContactUtilities();
     initEmployerChecklist();
     initLiteYouTube();
     initResumeHub();
+    initScrollEnhancements();
   });
 })();
