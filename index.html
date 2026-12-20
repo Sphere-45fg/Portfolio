@@ -40,7 +40,7 @@
     rel="stylesheet" />
 
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css?v=20261220" />
+  <link rel="stylesheet" href="styles.css?v=20261220c" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -91,11 +91,8 @@
       <nav class="nav-desktop" aria-label="Primary navigation">
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#certifications" data-i18n="nav.certs">Certifications</a>
-        <a href="#skills" data-i18n="nav.skills">Skills</a>
         <a href="#projects" data-i18n="nav.projects">Projects</a>
         <a href="#experience" data-i18n="nav.experience">Experience</a>
-        <a href="#practical-training" data-i18n="nav.labs">Labs &amp; CTFs</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
         <a href="francophone-mobility.html" class="nav-pill-link" data-i18n="nav.fm">Francophone Mobility</a>
       </nav>
 
@@ -121,7 +118,9 @@
           </svg>
         </button>
 
-        <button type="button" class="btn btn-ghost btn-sm hide-mobile" id="download-resume-header-btn"
+        <span class="header-divider hide-mobile" aria-hidden="true"></span>
+
+        <button type="button" class="btn btn-secondary btn-sm hide-mobile" id="download-resume-header-btn"
           data-download-resume title="View on website or download latest saved resume (PDF / Word)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
@@ -132,7 +131,7 @@
           <span data-i18n="nav.resume">Resume</span>
         </button>
 
-        <a href="#contact" class="btn btn-primary btn-sm hide-mobile" data-i18n="nav.hire">Hire / Contact</a>
+        <a href="#contact" class="btn btn-primary btn-sm hide-mobile" data-i18n="nav.contact">Contact</a>
 
         <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false"
           aria-controls="mobile-nav" aria-label="Open navigation menu">

@@ -4,55 +4,63 @@
    ============================================================================ */
 
 :root {
-  --bg: #f8fafc;
-  --bg-alt: #f1f5f9;
+  --bg: #ffffff;
+  --bg-alt: #f7f8fa;
   --surface: #ffffff;
   --surface-elevated: #ffffff;
-  --surface-subtle: #f8fafc;
+  --surface-subtle: #f8f9fb;
 
-  --text: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #475569;
+  --text: #0a0d14;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
 
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
 
-  --accent: #0f766e;
-  --accent-hover: #0d5d57;
-  --accent-soft: rgba(15, 118, 110, 0.09);
-  --accent-border: rgba(15, 118, 110, 0.24);
-  --accent-text: #0f766e;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: rgba(29, 78, 216, 0.06);
+  --accent-border: rgba(29, 78, 216, 0.22);
+  --accent-text: #1d4ed8;
+
+  --btn-primary-bg: #111827;
+  --btn-primary-hover: #1f2937;
+  --btn-primary-text: #ffffff;
 
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
   --radius-pill: 999px;
   --transition: 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 [data-theme="dark"] {
-  --bg: #090f1d;
-  --bg-alt: #0d1526;
-  --surface: #111b2e;
-  --surface-elevated: #162238;
-  --surface-subtle: #0e1729;
+  --bg: #0a0c10;
+  --bg-alt: #0f1218;
+  --surface: #13161e;
+  --surface-elevated: #181c26;
+  --surface-subtle: #10131a;
 
-  --text: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text: #f3f4f6;
+  --text-secondary: #c7cdd8;
+  --text-muted: #8b95a5;
 
-  --border: #1e2d45;
-  --border-strong: #2d4161;
+  --border: #1f2430;
+  --border-strong: #2d3444;
 
-  --accent: #14b8a6;
-  --accent-hover: #2dd4bf;
-  --accent-soft: rgba(20, 184, 166, 0.14);
-  --accent-border: rgba(45, 212, 191, 0.3);
-  --accent-text: #2dd4bf;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.1);
+  --accent-border: rgba(96, 165, 250, 0.26);
+  --accent-text: #60a5fa;
+
+  --btn-primary-bg: #f8fafc;
+  --btn-primary-hover: #e2e8f0;
+  --btn-primary-text: #0a0d14;
 }
 
 *,
@@ -90,16 +98,12 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
-}
-
-[data-theme="dark"] .btn-primary {
-  color: #042f2e;
+  background: var(--btn-primary-hover);
 }
 
 .btn-secondary {
